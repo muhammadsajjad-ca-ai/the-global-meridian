@@ -52,7 +52,7 @@ const description = p.seo.metaDescription ?? `${p.name}: ${p.knownFor}. Key fact
           {
             img ? (
               <figure>
-                <img src={img} alt={p.image!.alt} width="160" height="160" class="h-40 w-40 rounded-full object-cover ring-4 ring-gold" />
+                <img src={img} alt={p.image!.alt} width="160" height="160" class="h-40 w-40 rounded-full object-cover object-top ring-4 ring-gold" />
                 <figcaption class="mt-1 max-w-40 text-[0.65rem] text-muted">{p.image!.credit} · {p.image!.license}</figcaption>
               </figure>
             ) : (

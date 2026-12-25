@@ -31,7 +31,7 @@ const titleSize = size === 'hero' ? 'text-3xl sm:text-4xl' : size === 'standard'
             height="675"
             loading={size === 'hero' ? 'eager' : 'lazy'}
             decoding="async"
-            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            class="h-full w-full object-cover object-[50%_20%] transition-transform duration-300 group-hover:scale-[1.02]"
           />
         ) : (
           <div class="relative flex h-full w-full items-end bg-navy p-4" style={`background-image:linear-gradient(135deg, #0B1F3A 55%, ${cat.color} 140%)`} aria-hidden="true">

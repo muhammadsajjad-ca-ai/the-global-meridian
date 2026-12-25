@@ -47,13 +47,6 @@ const jsonLd = [organizationLd(Astro.site), websiteLd(Astro.site), ...(props.jso
     <a href="#main" class="sr-only z-50 rounded bg-navy px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
       Skip to main content
     </a>
-    {
-      FEATURES.noindex && (
-        <div class="bg-gold px-4 py-1 text-center text-xs font-semibold text-navy" role="note">
-          Preview site: not yet launched. Content marked "Sample" is placeholder text for layout testing.
-        </div>
-      )
-    }
     <Header />
     <main id="main" class="flex-1" tabindex="-1">
       <slot />

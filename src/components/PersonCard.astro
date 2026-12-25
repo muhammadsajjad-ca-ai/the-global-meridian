@@ -20,7 +20,7 @@ const img = p.image ? (p.image.src.startsWith('http') ? p.image.src : url(p.imag
 <article class="group relative flex items-center gap-4 rounded-lg bg-white p-4 ring-1 ring-line hover:ring-navy">
   {
     img ? (
-      <img src={img} alt={p.image!.alt} width="64" height="64" loading="lazy" class="h-16 w-16 shrink-0 rounded-full object-cover" />
+      <img src={img} alt={p.image!.alt} width="64" height="64" loading="lazy" class="h-16 w-16 shrink-0 rounded-full object-cover object-top" />
     ) : (
       <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-navy font-serif text-xl font-bold text-gold" aria-hidden="true">
         {initials}

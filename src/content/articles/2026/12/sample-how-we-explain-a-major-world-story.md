@@ -17,7 +17,7 @@ reviewedBy: "Sample"
 reviewedAt: 2026-12-24T09:00:00Z
 sensitivity: ["none"]
 aiAssisted: false
-featured: true
+featured: false
 kind: explainer
 sample: true
 ---

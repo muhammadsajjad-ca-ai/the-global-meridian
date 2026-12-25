@@ -120,7 +120,7 @@ const img = d.image ? (d.image.src.startsWith('http') ? d.image.src : url(d.imag
         {
           img && (
             <figure class="mt-6">
-              <img src={img} alt={d.image!.alt} width="1200" height="675" class="w-full rounded-md" loading="eager" fetchpriority="high" />
+              <div class="aspect-[16/9] overflow-hidden rounded-md bg-navy"><img src={img} alt={d.image!.alt} width="1200" height="675" class="h-full w-full object-cover object-[50%_20%]" loading="eager" fetchpriority="high" /></div>
               <figcaption class="mt-2 text-xs text-muted">
                 {d.image!.credit} ·{' '}
                 {d.image!.licenseUrl ? <a class="underline" href={d.image!.licenseUrl}>{d.image!.license}</a> : d.image!.license}
