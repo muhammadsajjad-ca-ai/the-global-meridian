@@ -1,0 +1,16 @@
+---
+interface Props {
+  tone?: 'sample' | 'draft' | 'info' | 'warning';
+}
+const { tone = 'info' } = Astro.props;
+const styles = {
+  sample: 'border-gold bg-gold/10 text-ink',
+  draft: 'border-breaking bg-breaking/10 text-ink',
+  info: 'border-navy bg-white text-ink',
+  warning: 'border-breaking bg-white text-ink',
+} as const;
+---
+
+<div role="note" class:list={['my-4 rounded border-l-4 px-4 py-3 text-sm', styles[tone]]}>
+  <slot />
+</div>

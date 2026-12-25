@@ -1,0 +1,73 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Pagination from '../../components/Pagination.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import { CATEGORIES, CATEGORY_KEYS, type CategoryKey } from '../../config/categories';
+import { getArticles, type Article } from '../../lib/queries';
+import { breadcrumbLd, collectionLd } from '../../lib/seo';
+import { url } from '../../lib/url';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const all = await getArticles();
+  return CATEGORY_KEYS.flatMap((category) =>
+    paginate(
+      all.filter((a) => a.data.category === category),
+      { params: { category }, props: { category }, pageSize: 20 },
+    ),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  category: CategoryKey;
+  page: Page<Article>;
+}
+const { category, page } = Astro.props;
+const cat = CATEGORIES[category];
+const path = `/${category}/`;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: cat.label, path },
+];
+const [lead, ...rest] = page.data;
+const title = page.currentPage > 1 ? `${cat.label} news (page ${page.currentPage})` : `${cat.label} news`;
+---
+
+<BaseLayout
+  title={title}
+  description={cat.description}
+  image={`/brand/og/${category}.png`}
+  jsonLd={[breadcrumbLd(crumbs, Astro.site), collectionLd(`${cat.label} news`, cat.description, path, Astro.site)]}
+>
+  <div class="container-site py-8">
+    <Breadcrumbs items={crumbs} />
+    <header class="mt-4 border-b-4 pb-4" style={`border-color:${cat.color}`}>
+      <h1 class="font-serif text-4xl font-bold text-navy">{cat.label}</h1>
+      <p class="mt-2 max-w-2xl text-muted">{cat.description}</p>
+      <a class="mt-2 inline-block text-xs font-semibold text-navy underline" href={url(`/${category}/rss.xml`)}>RSS feed for {cat.label}</a>
+    </header>
+
+    {
+      page.data.length === 0 ? (
+        <p class="py-16 text-center text-muted">No {cat.label.toLowerCase()} stories published yet.</p>
+      ) : (
+        <div class="mt-8 grid gap-10 lg:grid-cols-3">
+          <div class="lg:col-span-2">
+            {lead && <ArticleCard article={lead} size="hero" headingLevel="h2" />}
+            <div class="mt-8 grid gap-8 sm:grid-cols-2">
+              {rest.map((a) => <ArticleCard article={a} headingLevel="h2" />)}
+            </div>
+            <Pagination prev={page.url.prev} next={page.url.next} current={page.currentPage} last={page.lastPage} />
+          </div>
+          <aside class="space-y-6" aria-label="Sidebar">
+            <AdSlot slot="sidebar" format="rectangle" />
+            <NewsletterForm compact />
+          </aside>
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>

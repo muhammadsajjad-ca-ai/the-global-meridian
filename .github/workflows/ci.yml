@@ -1,0 +1,34 @@
+# Runs on every pull request (including the feed robot's draft PRs).
+# A PR cannot be merged until this passes (set up branch protection, see README).
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npm run check
+      - name: Publish guards (reviewer, sources, [VERIFY] markers, copy guard)
+        run: npm run validate
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build

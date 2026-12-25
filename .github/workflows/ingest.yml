@@ -1,0 +1,80 @@
+# FEED ROBOT: collects approved feeds every 30 minutes and opens/updates ONE pull request of DRAFTS.
+# It never publishes: drafts have status: draft and the publish guards block anything unreviewed.
+#
+# Switched OFF until you set the repository variable INGEST_ENABLED=true.
+# For AI-written drafts also add the secret ANTHROPIC_API_KEY (without it, skeleton drafts are created).
+# Repo setting needed: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+name: Feed robot (drafts only)
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max drafts this run'
+        default: '10'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: ${{ vars.INGEST_ENABLED == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      # Continue from the existing drafts branch so duplicates are not recreated.
+      - name: Bring in existing drafts branch (if any)
+        run: |
+          if git ls-remote --exit-code --heads origin drafts/auto >/dev/null 2>&1; then
+            git fetch origin drafts/auto
+            git checkout origin/drafts/auto -- src/content/articles data || true
+          fi
+
+      - name: Collect feeds and write drafts
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          INGEST_LIMIT: ${{ github.event.inputs.limit || vars.INGEST_LIMIT || '25' }}
+        run: npm run ingest
+
+      - name: Check drafts are valid
+        run: npm run validate
+
+      - name: Open or update the drafts pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: drafts/auto
+          base: main
+          commit-message: 'Feed robot: new drafts'
+          title: 'Drafts for review (feed robot)'
+          labels: auto-draft
+          body: |
+            New **draft** articles from approved feeds. Nothing here is published.
+
+            **For each draft before merging:**
+            1. Read every source link.
+            2. Rewrite in your own words; check and remove every `[VERIFY]` / `[EDITOR]` marker.
+            3. Fix the headline (neutral, accurate).
+            4. Add a licensed image (optional) with alt, credit, license.
+            5. Set `status: published`, `reviewedBy`, `reviewedAt`.
+            6. Political or breaking stories: add a 2nd source from a different website and `secondReviewBy` (a different person).
+            7. Delete drafts you won't use.
+
+            CI blocks the merge if any rule is broken. See EDITORIAL-WORKFLOW.md.
+          delete-branch: false

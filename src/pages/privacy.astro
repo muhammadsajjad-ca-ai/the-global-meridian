@@ -1,0 +1,61 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<PageLayout title="Privacy policy" description={`How ${SITE.name} collects, uses and protects your information.`} path="/privacy/" updated="25 December 2026">
+  <p>
+    This policy explains what information {SITE.name} ("we", "us") collects when you use this website, why, and the choices you have. We
+    keep data collection to a minimum.
+  </p>
+
+  <h2>1. Information we collect</h2>
+  <ul>
+    <li><strong>Usage data (analytics).</strong> If you consent, we use Google Analytics 4 to understand which pages are read and how visitors find us (for example: pages viewed, approximate location, device and browser type). IP addresses are not stored in full.</li>
+    <li><strong>Newsletter.</strong> If you subscribe, your email address is stored by our newsletter provider and used only to send the newsletter. You can unsubscribe at any time.</li>
+    <li><strong>Contact messages.</strong> If you contact us, we receive the details you send (such as name, email and message) and use them only to reply.</li>
+    <li><strong>Cookies and similar technologies.</strong> See section 3 and our <a href={url('/cookie-policy/')}>cookie policy</a>.</li>
+  </ul>
+  <p>We do not require accounts and we do not sell your personal information.</p>
+
+  <h2>2. Advertising</h2>
+  <p>This website is supported by advertising and may use Google AdSense. When ads are enabled:</p>
+  <ul>
+    <li>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</li>
+    <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this and/or other sites on the internet.</li>
+    <li>You may opt out of personalised advertising by visiting <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>.</li>
+    <li>Learn <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</li>
+  </ul>
+
+  <h2>3. Consent and your choices</h2>
+  <p>
+    Analytics and advertising cookies are only set after you give consent through our cookie banner (or the consent tool shown to visitors in
+    the European Economic Area, the UK and Switzerland). You can change your choice at any time using "Cookie settings" in the footer.
+  </p>
+
+  <h2>4. Legal bases (EEA/UK visitors)</h2>
+  <p>We process analytics and advertising data on the basis of your consent, newsletter data on the basis of your consent, and contact messages on the basis of our legitimate interest in replying to you.</p>
+
+  <h2>5. Service providers</h2>
+  <p>We use trusted providers to run this website, for example our hosting/CDN provider, Google (analytics and advertising), our newsletter provider and our form provider. They process data on our behalf under their own privacy terms. Some may process data outside your country; where required, appropriate safeguards are used.</p>
+
+  <h2>6. Retention</h2>
+  <p>Analytics data is kept for up to 14 months. Newsletter data is kept until you unsubscribe. Contact messages are kept for up to 24 months.</p>
+
+  <h2>7. Your rights</h2>
+  <p>
+    Depending on where you live (for example under the GDPR, UK GDPR or California law), you may have the right to access, correct, delete or
+    export your personal data, to object to or restrict processing, and to withdraw consent. To make a request, use our
+    <a href={url('/contact/')}>contact page</a> and choose "Privacy request". You may also complain to your local data protection authority.
+  </p>
+
+  <h2>8. Children</h2>
+  <p>This website is intended for a general adult audience and is not directed at children under 13 (or under 16 in the EEA). We do not knowingly collect their data.</p>
+
+  <h2>9. Security</h2>
+  <p>The website is served over HTTPS, has no user accounts, and stores no personal data on our own servers.</p>
+
+  <h2>10. Changes</h2>
+  <p>We may update this policy. The "Last updated" date above shows when it last changed.</p>
+</PageLayout>

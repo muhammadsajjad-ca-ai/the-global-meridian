@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import PersonCard from '../components/PersonCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE } from '../config/site';
+import { CATEGORIES, CATEGORY_KEYS } from '../config/categories';
+import { getArticles, getPeople, getTopics, topicPath } from '../lib/queries';
+import { url } from '../lib/url';
+
+const articles = await getArticles();
+const people = (await getPeople()).slice(0, 6);
+const topics = (await getTopics()).slice(0, 8);
+const hero = articles.find((a) => a.data.featured) ?? articles[0];
+const latest = articles.filter((a) => a !== hero).slice(0, 6);
+const explainers = articles.filter((a) => a.data.kind === 'explainer').slice(0, 3);
+const sections = CATEGORY_KEYS.map((key) => ({
+  key,
+  ...CATEGORIES[key],
+  items: articles.filter((a) => a.data.category === key && a !== hero).slice(0, 4),
+})).filter((s) => s.items.length > 0);
+---
+
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <h1 class="sr-only">{SITE.name}: {SITE.tagline}</h1>
+
+  <div class="container-site py-6">
+    <AdSlot slot="headerLeaderboard" format="leaderboard" />
+
+    {
+      !hero ? (
+        <p class="py-20 text-center text-muted">No published stories yet. Run the feed robot or add an article in src/content/articles.</p>
+      ) : (
+        <section class="grid gap-8 lg:grid-cols-3" aria-labelledby="top-stories">
+          <h2 id="top-stories" class="sr-only">Top stories</h2>
+          <div class="lg:col-span-2">
+            <ArticleCard article={hero} size="hero" headingLevel="h2" />
+          </div>
+          <div>
+            <SectionHeading title="Latest" />
+            <div>
+              {latest.map((a) => <ArticleCard article={a} size="compact" />)}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      explainers.length > 0 && (
+        <section class="mt-12" aria-labelledby="explainers">
+          <SectionHeading id="explainers" title="Explained" color="#D4A23A" />
+          <div class="grid gap-6 md:grid-cols-3">
+            {explainers.map((a) => <ArticleCard article={a} />)}
+          </div>
+        </section>
+      )
+    }
+
+    <AdSlot slot="homeFeed" format="leaderboard" class="mt-10" />
+
+    {
+      sections.map((s, i) => (
+        <>
+          <section class="mt-12" aria-labelledby={`sec-${s.key}`}>
+            <SectionHeading id={`sec-${s.key}`} title={s.label} href={`/${s.key}/`} color={s.color} />
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {s.items.map((a) => <ArticleCard article={a} />)}
+            </div>
+          </section>
+          {i === 1 && (
+            <div class="mt-12">
+              <NewsletterForm />
+            </div>
+          )}
+        </>
+      ))
+    }
+
+    {
+      people.length > 0 && (
+        <section class="mt-12" aria-labelledby="people">
+          <SectionHeading id="people" title="People in the news" href="/people/" />
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {people.map((p) => <PersonCard person={p} />)}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      topics.length > 0 && (
+        <section class="mt-12" aria-labelledby="topics">
+          <SectionHeading id="topics" title="Follow the story" href="/topics/" />
+          <ul class="flex flex-wrap gap-2">
+            {topics.map((t) => (
+              <li>
+                <a class="inline-block rounded-full border border-navy bg-white px-4 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white" href={url(topicPath(t))}>
+                  {t.data.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

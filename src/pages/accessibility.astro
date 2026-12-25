@@ -1,0 +1,22 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<PageLayout title="Accessibility" description={`${SITE.name} accessibility statement.`} path="/accessibility/" updated="25 December 2026">
+  <p>We want everyone to be able to read {SITE.name}. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+  <h2>What we do</h2>
+  <ul>
+    <li>Semantic headings and landmarks, plus a "Skip to main content" link</li>
+    <li>Full keyboard navigation with visible focus indicators</li>
+    <li>Text alternatives for informative images</li>
+    <li>Colour contrast of at least 4.5:1 for body text</li>
+    <li>Respect for your device's "reduce motion" setting</li>
+    <li>Pages that work without JavaScript (except search and cookie settings)</li>
+  </ul>
+  <h2>Known limitations</h2>
+  <p>Some third-party content, such as advertisements, may not fully meet these standards. We test regularly and fix issues we find.</p>
+  <h2>Feedback</h2>
+  <p>If you have difficulty using any part of the site, please <a href={url('/contact/')}>contact us</a> and we will help.</p>
+</PageLayout>

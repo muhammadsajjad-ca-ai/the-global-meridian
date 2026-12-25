@@ -1,0 +1,53 @@
+---
+// AdSense-compatible ad location.
+//  - Real ads render only when PUBLIC_ADS_ENABLED=true and PUBLIC_ADSENSE_CLIENT is set.
+//  - With PUBLIC_SHOW_AD_PLACEHOLDERS=true, a labelled grey box shows where the ad will go.
+//  - Otherwise nothing renders.
+// Space is reserved with min-height so ads never cause layout shift (CLS).
+import { FEATURES, AD_SLOTS } from '../config/site';
+
+interface Props {
+  slot: keyof typeof AD_SLOTS;
+  format?: 'leaderboard' | 'rectangle' | 'in-article';
+  class?: string;
+}
+const { slot, format = 'leaderboard', class: className = '' } = Astro.props;
+
+const heights = {
+  leaderboard: 'min-h-[100px] md:min-h-[90px]',
+  rectangle: 'min-h-[250px]',
+  'in-article': 'min-h-[280px]',
+} as const;
+
+const live = FEATURES.adsEnabled && FEATURES.adsenseClient;
+const placeholder = !live && FEATURES.showAdPlaceholders;
+---
+
+{
+  live && (
+    <aside class={`my-6 ${className}`} aria-label="Advertisement">
+      <p class="mb-1 text-center text-[0.65rem] uppercase tracking-widest text-muted">Advertisement</p>
+      <div class={heights[format]}>
+        <ins
+          class="adsbygoogle block"
+          data-ad-client={FEATURES.adsenseClient}
+          data-ad-slot={AD_SLOTS[slot]}
+          data-ad-format={format === 'in-article' ? 'fluid' : 'auto'}
+          data-ad-layout={format === 'in-article' ? 'in-article' : undefined}
+          data-full-width-responsive="true"
+        />
+      </div>
+      <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  )
+}
+{
+  placeholder && (
+    <aside
+      class={`my-6 flex items-center justify-center rounded border-2 border-dashed border-line bg-white/60 text-xs uppercase tracking-widest text-muted ${heights[format]} ${className}`}
+      aria-label="Advertisement placeholder"
+    >
+      Ad space · {format} · {slot}
+    </aside>
+  )
+}

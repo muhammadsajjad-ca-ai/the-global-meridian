@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+import { CATEGORIES, CATEGORY_KEYS } from '../config/categories';
+---
+
+<BaseLayout title="Page not found" description="The page you were looking for could not be found." noindex>
+  <div class="container-site py-20 text-center">
+    <p class="kicker text-gold-dark">Error 404</p>
+    <h1 class="mt-2 font-serif text-4xl font-bold text-navy">We couldn’t find that page</h1>
+    <p class="mt-3 text-muted">It may have moved, or the link may be wrong. Try searching, or pick a section.</p>
+    <form action={url('/search/')} method="get" class="mx-auto mt-6 flex max-w-md gap-2" role="search">
+      <label for="q404" class="sr-only">Search</label>
+      <input id="q404" name="q" type="search" class="w-full rounded border border-line px-4 py-2" placeholder="Search stories, people, topics" />
+      <button class="rounded bg-navy px-4 py-2 font-semibold text-white">Search</button>
+    </form>
+    <ul class="mt-8 flex flex-wrap justify-center gap-2">
+      {CATEGORY_KEYS.map((k) => <li><a class="inline-block rounded-full border border-navy px-4 py-1.5 text-sm font-semibold text-navy hover:bg-navy hover:text-white" href={url(`/${k}/`)}>{CATEGORIES[k].label}</a></li>)}
+    </ul>
+  </div>
+</BaseLayout>

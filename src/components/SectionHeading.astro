@@ -1,0 +1,15 @@
+---
+import { url } from '../lib/url';
+interface Props {
+  title: string;
+  href?: string;
+  color?: string;
+  id?: string;
+}
+const { title, href, color = '#0B1F3A', id } = Astro.props;
+---
+
+<div class="mb-4 flex items-end justify-between border-b-2 pb-2" style={`border-color:${color}`}>
+  <h2 id={id} class="font-serif text-2xl font-bold text-navy">{title}</h2>
+  {href && <a href={url(href)} class="text-sm font-semibold text-navy hover:underline">More <span class="sr-only">{title}</span> →</a>}
+</div>

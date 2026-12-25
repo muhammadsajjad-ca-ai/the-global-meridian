@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles, tagSlug, type Article } from '../../lib/queries';
+import { breadcrumbLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  const map = new Map<string, { label: string; items: Article[] }>();
+  for (const a of all)
+    for (const t of a.data.tags) {
+      const key = tagSlug(t);
+      if (!map.has(key)) map.set(key, { label: t, items: [] });
+      map.get(key)!.items.push(a);
+    }
+  return [...map.entries()].map(([tag, v]) => ({ params: { tag }, props: v }));
+}
+
+interface Props {
+  label: string;
+  items: Article[];
+}
+const { label, items } = Astro.props;
+const path = `/tags/${Astro.params.tag}/`;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: `#${label}`, path },
+];
+// Thin tag pages (fewer than 3 stories) are kept out of search results to avoid low-value pages.
+const thin = items.length < 3;
+---
+
+<BaseLayout title={`${label}: latest stories`} description={`All Global Meridian stories tagged “${label}”.`} noindex={thin} jsonLd={[breadcrumbLd(crumbs, Astro.site)]}>
+  <div class="container-site py-8">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="mt-4 font-serif text-4xl font-bold text-navy">#{label}</h1>
+    <p class="mt-1 text-muted">{items.length} {items.length === 1 ? 'story' : 'stories'}</p>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((a) => <ArticleCard article={a} headingLevel="h2" />)}
+    </div>
+  </div>
+</BaseLayout>

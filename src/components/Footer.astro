@@ -1,0 +1,70 @@
+---
+import Logo from './Logo.astro';
+import { CATEGORIES, CATEGORY_KEYS } from '../config/categories';
+import { SITE, FEATURES } from '../config/site';
+import { url } from '../lib/url';
+
+const year = new Date().getUTCFullYear();
+const socials = Object.entries(SITE.social).filter(([, v]) => v);
+const consentEnabled = Boolean(FEATURES.gaId || FEATURES.adsEnabled);
+---
+
+<footer class="mt-16 bg-navy text-paper">
+  <div class="container-site grid gap-10 py-12 md:grid-cols-4">
+    <div class="md:col-span-1">
+      <Logo variant="light" size="sm" />
+      <p class="mt-4 text-sm text-paper/80">{SITE.description}</p>
+      {
+        socials.length > 0 && (
+          <ul class="mt-4 flex flex-wrap gap-3 text-sm">
+            {socials.map(([name, href]) => (
+              <li>
+                <a class="capitalize hover:text-gold" href={href} rel="me noopener" target="_blank">
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <nav aria-label="Sections (footer)">
+      <h2 class="kicker text-gold">Sections</h2>
+      <ul class="mt-3 grid grid-cols-2 gap-2 text-sm">
+        {CATEGORY_KEYS.map((k) => <li><a class="hover:text-gold" href={url(`/${k}/`)}>{CATEGORIES[k].label}</a></li>)}
+        <li><a class="hover:text-gold" href={url('/people/')}>People</a></li>
+        <li><a class="hover:text-gold" href={url('/topics/')}>Topics</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="About us">
+      <h2 class="kicker text-gold">About</h2>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a class="hover:text-gold" href={url('/about/')}>About us</a></li>
+        <li><a class="hover:text-gold" href={url('/editorial-policy/')}>Editorial policy</a></li>
+        <li><a class="hover:text-gold" href={url('/corrections/')}>Corrections</a></li>
+        <li><a class="hover:text-gold" href={url('/contact/')}>Contact</a></li>
+        <li><a class="hover:text-gold" href={url('/advertise/')}>Advertise</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Legal">
+      <h2 class="kicker text-gold">Legal &amp; feeds</h2>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a class="hover:text-gold" href={url('/privacy/')}>Privacy policy</a></li>
+        <li><a class="hover:text-gold" href={url('/terms/')}>Terms of use</a></li>
+        <li><a class="hover:text-gold" href={url('/cookie-policy/')}>Cookie policy</a></li>
+        <li><a class="hover:text-gold" href={url('/accessibility/')}>Accessibility</a></li>
+        {consentEnabled && <li><button type="button" data-open-consent class="hover:text-gold">Cookie settings</button></li>}
+        <li><a class="hover:text-gold" href={url('/rss.xml')}>RSS feed</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-site flex flex-col gap-2 py-5 text-xs text-paper/70 sm:flex-row sm:justify-between">
+      <p>© {year} {SITE.name}. Original summaries; source reporting belongs to the publishers we link to.</p>
+      <p>Some articles are drafted with AI assistance and always reviewed by a human editor.</p>
+    </div>
+  </div>
+</footer>

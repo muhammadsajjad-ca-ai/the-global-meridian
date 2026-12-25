@@ -1,0 +1,19 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<PageLayout title="Advertise with us" description={`Reach a global, English-speaking audience with ${SITE.name}.`} path="/advertise/">
+  <p>{SITE.name} reaches readers around the world who want to understand the news: politics, business, technology, science, sport and culture.</p>
+  <h2>Our standards for advertising</h2>
+  <ul>
+    <li>All ads are clearly labelled "Advertisement".</li>
+    <li>Advertisers have no influence on editorial coverage.</li>
+    <li>We do not accept misleading, deceptive or political-disinformation advertising.</li>
+  </ul>
+  <h2>Enquiries</h2>
+  <p>
+    {SITE.advertisingEmail ? <>Email <a href={`mailto:${SITE.advertisingEmail}`}>{SITE.advertisingEmail}</a>.</> : <>Please use our <a href={url('/contact/')}>contact page</a> and choose "Advertising".</>}
+  </p>
+</PageLayout>

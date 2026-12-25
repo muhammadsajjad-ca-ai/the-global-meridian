@@ -1,0 +1,57 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<PageLayout title="Editorial policy" description={`How ${SITE.name} chooses, writes, checks and corrects stories, including our rules on AI and sources.`} path="/editorial-policy/" updated="25 December 2026">
+  <h2>1. Our mission</h2>
+  <p>To explain world events and the people behind them clearly, accurately and fairly, so readers can understand the news without jargon.</p>
+
+  <h2>2. Accuracy and sourcing</h2>
+  <ul>
+    <li>Every factual claim is based on a named, reliable source: established news organisations, official statements, court and government documents, or academic research.</li>
+    <li>Every article lists its sources with links. We summarise and explain in our own words. We never republish other publishers' articles.</li>
+    <li>Political stories and breaking news need at least <strong>two independent sources</strong> and approval by <strong>two editors</strong> before publication.</li>
+    <li>If a claim cannot be verified, we either leave it out or clearly say it is unconfirmed and who is making it.</li>
+  </ul>
+
+  <h2>3. Quotations</h2>
+  <p>
+    We only quote people's words exactly as published in a reliable source or official record, and we link to it. We never invent,
+    paraphrase as a quote, or "clean up" quotations.
+  </p>
+
+  <h2>4. Headlines</h2>
+  <p>Headlines must be supported by the article and its sources. We do not use misleading, exaggerated or clickbait headlines.</p>
+
+  <h2>5. Use of artificial intelligence</h2>
+  <ul>
+    <li>We use AI tools to help collect headlines from approved sources and to prepare <strong>first drafts</strong> of summaries.</li>
+    <li>AI never publishes anything. A human editor reads the original sources, checks every fact, rewrites as needed and approves each article.</li>
+    <li>Articles prepared with AI assistance carry a note saying so.</li>
+    <li>We do not use AI to generate images of real people, or fake photos of news events.</li>
+  </ul>
+
+  <h2>6. Public figures, celebrities and privacy</h2>
+  <ul>
+    <li>We report on what public figures do in their public roles. We do not speculate about health, relationships or private lives.</li>
+    <li>Allegations are reported as allegations, with the person's response where available. "Charged" is not "convicted".</li>
+    <li>We take extra care with stories involving children, victims of crime and people who are not public figures.</li>
+  </ul>
+
+  <h2>7. Independence</h2>
+  <p>Advertisers, sponsors and partners have no influence on our editorial decisions. Sponsored content, if we ever publish any, will be clearly labelled.</p>
+
+  <h2>8. Images</h2>
+  <p>We only use images we have the right to use (licensed, public-domain, Creative Commons with attribution, official press images, or our own graphics), and we credit each one.</p>
+
+  <h2>9. Corrections</h2>
+  <p>
+    When we make a mistake, we correct it promptly and add a dated note to the article. Significant corrections are listed on our
+    <a href={url('/corrections/')}>corrections page</a>.
+  </p>
+
+  <h2>10. Updates</h2>
+  <p>Developing stories are updated as new verified information arrives. The "Updated" time on an article shows when it last changed in substance.</p>
+</PageLayout>

@@ -1,0 +1,47 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site';
+import { getArticles, articlePath } from '../lib/queries';
+import { formatDate } from '../lib/dates';
+import { url } from '../lib/url';
+
+const log = (await getArticles())
+  .flatMap((a) => a.data.corrections.map((c) => ({ article: a, ...c })))
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf());
+---
+
+<PageLayout title="Corrections" description={`How to request a correction from ${SITE.name}, and our public log of corrections.`} path="/corrections/">
+  <p>
+    Accuracy matters to us. If you believe something we published is wrong, please tell us. We review every request and, if we made a
+    mistake, we correct it quickly and openly.
+  </p>
+
+  <h2>How to request a correction</h2>
+  <ol>
+    <li>Include the link to the article.</li>
+    <li>Quote the exact sentence you believe is wrong.</li>
+    <li>Explain what is incorrect and, if possible, link to a reliable source.</li>
+  </ol>
+  <p>
+    {SITE.correctionsEmail ? (
+      <>Email <a href={`mailto:${SITE.correctionsEmail}`}>{SITE.correctionsEmail}</a> or use our <a href={url('/contact/')}>contact page</a>.</>
+    ) : (
+      <>Use our <a href={url('/contact/')}>contact page</a>.</>
+    )}
+  </p>
+
+  <h2>Correction log</h2>
+  {
+    log.length === 0 ? (
+      <p>No corrections have been published yet.</p>
+    ) : (
+      <ul>
+        {log.map((c) => (
+          <li>
+            <strong>{formatDate(c.date)}</strong>: <a href={url(articlePath(c.article))}>{c.article.data.title}</a>. {c.note}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</PageLayout>

@@ -1,0 +1,62 @@
+---
+import Logo from './Logo.astro';
+import { CATEGORIES, CATEGORY_KEYS } from '../config/categories';
+import { SITE } from '../config/site';
+import { url } from '../lib/url';
+
+const current = Astro.url.pathname;
+const today = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date());
+---
+
+<header class="border-b border-line bg-white">
+  <div class="bg-navy text-paper">
+    <div class="container-site flex items-center justify-between py-1.5 text-xs">
+      <span>Updated {today}</span>
+      <span class="hidden font-serif italic sm:inline">{SITE.tagline}</span>
+      <a class="font-semibold hover:text-gold" href={url('/newsletter/')}>Free newsletter</a>
+    </div>
+  </div>
+
+  <div class="container-site flex items-center justify-between gap-4 py-4">
+    <a href={url("/")} class="rounded">
+      <Logo /><span class="sr-only"> home page</span>
+    </a>
+    <div class="flex items-center gap-2">
+      <a
+        href={url('/search/')}
+        class="inline-flex items-center gap-2 rounded-full border border-line px-3 py-2 text-sm font-medium text-navy hover:border-navy"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <span>Search</span>
+      </a>
+      <a href={url('/newsletter/')} class="hidden rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy-700 sm:inline-block">
+        Subscribe
+      </a>
+    </div>
+  </div>
+
+  <nav aria-label="Sections" class="border-t border-line">
+    <ul class="container-site flex gap-1 overflow-x-auto py-1 text-sm font-semibold [scrollbar-width:thin]">
+      <li><a href={url('/')} class="block whitespace-nowrap rounded px-3 py-2 hover:bg-paper" aria-current={current === url('/') ? 'page' : undefined}>Home</a></li>
+      {
+        CATEGORY_KEYS.map((key) => {
+          const href = url(`/${key}/`);
+          const active = current.startsWith(href);
+          return (
+            <li>
+              <a
+                href={href}
+                class:list={['block whitespace-nowrap rounded px-3 py-2 hover:bg-paper', active && 'text-navy underline decoration-gold decoration-[3px] underline-offset-[10px]']}
+                aria-current={active ? 'page' : undefined}
+              >
+                {CATEGORIES[key].label}
+              </a>
+            </li>
+          );
+        })
+      }
+      <li><a href={url('/people/')} class="block whitespace-nowrap rounded px-3 py-2 hover:bg-paper">People</a></li>
+      <li><a href={url('/topics/')} class="block whitespace-nowrap rounded px-3 py-2 hover:bg-paper">Topics</a></li>
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b1f3a;
+  --color-navy-700: #16325c;
+  --color-gold: #d4a23a;
+  --color-gold-dark: #8a6414;
+  --color-paper: #faf8f3;
+  --color-ink: #111827;
+  --color-muted: #4b5563;
+  --color-line: #e5e1d8;
+  --color-breaking: #b42318;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 1rem;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .kicker {
+    @apply text-xs font-bold uppercase tracking-[0.14em];
+  }
+  .headline-link {
+    @apply decoration-gold decoration-2 underline-offset-4 hover:underline focus-visible:underline;
+  }
+
+  /* Long-form reading styles for article bodies and legal pages */
+  .prose-site {
+    @apply font-serif text-[1.125rem] leading-[1.75] text-ink;
+    max-width: 68ch;
+  }
+  .prose-site > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-site h2 {
+    @apply font-serif text-2xl font-bold text-navy mt-10;
+  }
+  .prose-site h3 {
+    @apply font-serif text-xl font-bold text-navy mt-8;
+  }
+  .prose-site a {
+    @apply text-navy-700 underline decoration-gold decoration-2 underline-offset-2 hover:text-navy;
+  }
+  .prose-site ul {
+    @apply list-disc pl-6;
+  }
+  .prose-site ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-site li + li {
+    margin-top: 0.4em;
+  }
+  .prose-site blockquote {
+    @apply border-l-4 border-gold pl-4 italic text-muted;
+  }
+  .prose-site strong {
+    @apply font-bold;
+  }
+  .prose-site table {
+    @apply w-full border-collapse font-sans text-base;
+  }
+  .prose-site th,
+  .prose-site td {
+    @apply border border-line px-3 py-2 text-left;
+  }
+}

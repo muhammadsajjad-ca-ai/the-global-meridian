@@ -1,0 +1,22 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { url } from '../lib/url';
+---
+
+<PageLayout title="Newsletter" description="Get The Global Meridian daily briefing: the five stories that matter, explained clearly, every weekday." path="/newsletter/">
+  <p>
+    <strong>The Global Meridian Briefing</strong> is a free email sent every weekday morning (UTC). In five minutes you get the five stories that
+    matter most around the world, each with a plain-language explanation of why it matters and links to the original reporting.
+  </p>
+  <ul>
+    <li>Five stories, every weekday</li>
+    <li>Context, not clickbait</li>
+    <li>Sources for every story</li>
+    <li>No spam, and you can unsubscribe in one click</li>
+  </ul>
+  <div class="not-prose font-sans">
+    <NewsletterForm />
+  </div>
+  <p>We only use your email address to send the newsletter. See our <a href={url('/privacy/')}>privacy policy</a>.</p>
+</PageLayout>

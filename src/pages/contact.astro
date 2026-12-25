@@ -1,0 +1,63 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE, FEATURES } from '../config/site';
+import { url } from '../lib/url';
+
+const action = FEATURES.contactFormAction;
+const emails = [
+  { label: 'General enquiries and news tips', value: SITE.contactEmail },
+  { label: 'Corrections', value: SITE.correctionsEmail },
+  { label: 'Advertising and partnerships', value: SITE.advertisingEmail },
+].filter((e) => e.value);
+---
+
+<PageLayout title="Contact us" description={`Contact ${SITE.name}: news tips, corrections, feedback and advertising.`} path="/contact/">
+  <p>We read every message. For corrections, please see <a href={url('/corrections/')}>how to request a correction</a>.</p>
+
+  {
+    emails.length > 0 && (
+      <ul>
+        {emails.map((e) => (
+          <li>
+            <strong>{e.label}:</strong> <a href={`mailto:${e.value}`}>{e.value}</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    action ? (
+      <form action={action} method="post" class="not-prose mt-6 grid gap-4 font-sans text-base">
+        <div>
+          <label for="c-name" class="block font-semibold">Name</label>
+          <input id="c-name" name="name" required autocomplete="name" class="mt-1 w-full rounded border border-line px-3 py-2" />
+        </div>
+        <div>
+          <label for="c-email" class="block font-semibold">Email</label>
+          <input id="c-email" name="email" type="email" required autocomplete="email" class="mt-1 w-full rounded border border-line px-3 py-2" />
+        </div>
+        <div>
+          <label for="c-topic" class="block font-semibold">Topic</label>
+          <select id="c-topic" name="topic" class="mt-1 w-full rounded border border-line px-3 py-2">
+            <option>General feedback</option>
+            <option>News tip</option>
+            <option>Correction request</option>
+            <option>Advertising</option>
+            <option>Privacy request</option>
+          </select>
+        </div>
+        <div>
+          <label for="c-msg" class="block font-semibold">Message</label>
+          <textarea id="c-msg" name="message" rows="6" required class="mt-1 w-full rounded border border-line px-3 py-2"></textarea>
+        </div>
+        <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="justify-self-start rounded bg-navy px-5 py-2 font-semibold text-white">Send message</button>
+      </form>
+    ) : (
+      emails.length === 0 && <p><em>Our contact form and email addresses will be published here at launch.</em></p>
+    )
+  }
+
+  <p>For privacy requests (access, correction or deletion of your data), choose "Privacy request" and see our <a href={url('/privacy/')}>privacy policy</a>.</p>
+</PageLayout>

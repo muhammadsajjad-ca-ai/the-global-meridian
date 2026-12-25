@@ -1,0 +1,43 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<PageLayout title="Terms of use" description={`The terms that apply when you use ${SITE.name}.`} path="/terms/" updated="25 December 2026">
+  <p>By using {SITE.name} (the "site"), you agree to these terms. If you do not agree, please do not use the site.</p>
+
+  <h2>1. Our content</h2>
+  <p>
+    Articles, explainers, profiles, graphics and the {SITE.name} name and logo are owned by us or used with permission. You may share links
+    and short quotations with attribution and a link back. You may not republish whole articles, scrape the site, or use our content to
+    train commercial AI models without written permission.
+  </p>
+
+  <h2>2. Third-party content and links</h2>
+  <p>
+    We summarise and link to reporting by other publishers. Their content belongs to them and is governed by their own terms. We are not
+    responsible for the content or practices of external websites.
+  </p>
+
+  <h2>3. Information only</h2>
+  <p>
+    Our content is for general information. It is not financial, legal, medical or investment advice. While we work hard to be accurate,
+    news develops quickly. Please check original sources before making decisions.
+  </p>
+
+  <h2>4. Acceptable use</h2>
+  <p>Do not misuse the site, for example by attempting to disrupt it, accessing it with automated tools at a harmful rate, or sending unlawful content through our forms.</p>
+
+  <h2>5. Advertising</h2>
+  <p>The site displays advertising from third parties. An ad is not an endorsement. See our <a href={url('/privacy/')}>privacy policy</a> for how advertising uses data.</p>
+
+  <h2>6. Corrections and complaints</h2>
+  <p>If you believe our content is inaccurate or infringes your rights, please contact us through our <a href={url('/corrections/')}>corrections page</a> and we will review it promptly.</p>
+
+  <h2>7. Liability</h2>
+  <p>To the extent permitted by law, the site is provided "as is" and we are not liable for losses arising from its use. Nothing in these terms limits liability that cannot be limited by law.</p>
+
+  <h2>8. Changes</h2>
+  <p>We may update these terms. Continued use of the site after changes means you accept the updated terms.</p>
+</PageLayout>

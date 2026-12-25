@@ -1,0 +1,69 @@
+# APPROVED FEEDS: only sources whose terms allow using headline + link + our own summary.
+# Before adding a feed: read the publisher's RSS/terms page and record it in licenseNote.
+# Never add feeds whose terms forbid commercial reuse.
+#
+# Fields: id, name, url, category (world|politics|celebrities|sports|business|technology|entertainment|science),
+#         licenseNote, enabled, maxItemsPerRun
+#
+# Reachability last checked: 2026-12-25
+
+- id: un-news
+  name: UN News
+  url: https://news.un.org/feed/subscribe/en/news/all/rss.xml
+  category: world
+  licenseNote: "UN News. Use headline + link + own summary only. Check UN terms of use before launch."
+  enabled: true
+  maxItemsPerRun: 8
+
+- id: nasa-news
+  name: NASA News Releases
+  url: https://www.nasa.gov/news-release/feed/
+  category: science
+  licenseNote: "US government work. Headline + link + own summary. Do not imply NASA endorsement."
+  enabled: true
+  maxItemsPerRun: 6
+
+- id: who-news
+  name: World Health Organization News
+  url: https://www.who.int/rss-feeds/news-english.xml
+  category: science
+  licenseNote: "WHO news releases. Headline + link + own summary only. Health topics are sensitive: always second review."
+  enabled: true
+  maxItemsPerRun: 6
+
+- id: federal-reserve
+  name: Federal Reserve Press Releases
+  url: https://www.federalreserve.gov/feeds/press_all.xml
+  category: business
+  licenseNote: "US government work. Headline + link + own summary."
+  enabled: true
+  maxItemsPerRun: 5
+
+- id: ecb-press
+  name: European Central Bank Press Releases
+  url: https://www.ecb.europa.eu/rss/press.html
+  category: business
+  licenseNote: "ECB. Reuse with attribution permitted per ECB copyright notice; confirm before launch."
+  enabled: true
+  maxItemsPerRun: 5
+
+# Blocked automated requests when tested on 2026-12-25 (403/404). Re-test before enabling.
+- id: nih-news
+  name: NIH News Releases
+  url: https://www.nih.gov/news-releases/feed.xml
+  category: science
+  licenseNote: "US government work."
+  enabled: false
+  maxItemsPerRun: 5
+
+- id: imf-news
+  name: IMF News
+  url: https://www.imf.org/en/News/RSS
+  category: business
+  licenseNote: "Check IMF terms."
+  enabled: false
+  maxItemsPerRun: 5
+
+# Celebrities, entertainment and sports rarely have openly licensed feeds.
+# Cover them with human-written explainers and profiles using several reputable sources,
+# or add official league/federation/studio press-release feeds after reading their terms.

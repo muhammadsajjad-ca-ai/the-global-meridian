@@ -1,0 +1,240 @@
+---
+import { getEntry, getEntries, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Notice from '../../components/Notice.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { CATEGORIES } from '../../config/categories';
+import { getArticles, articlePath, personPath, topicPath, tagSlug, type Article } from '../../lib/queries';
+import { pickRelated } from '../../lib/related';
+import { formatDate, formatDateTime, readingTime } from '../../lib/dates';
+import { breadcrumbLd, newsArticleLd } from '../../lib/seo';
+import { url, absoluteUrl } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  return all.map((article) => ({ params: { slug: article.id }, props: { article, all } }));
+}
+
+interface Props {
+  article: Article;
+  all: Article[];
+}
+const { article, all } = Astro.props;
+const d = article.data;
+const { Content } = await render(article);
+const cat = CATEGORIES[d.category];
+const author = await getEntry(d.author);
+const people = await getEntries(d.people);
+const topics = await getEntries(d.topics);
+const path = articlePath(article);
+const ogImage = d.seo.ogImage ?? (d.image && !d.image.src.startsWith('http') ? d.image.src : `/brand/og/${d.category}.png`);
+const minutes = readingTime(article.body ?? '');
+
+const toRelatable = (a: Article) => ({
+  id: a.id,
+  category: a.data.category,
+  tags: a.data.tags,
+  people: a.data.people.map((p) => p.id),
+  topics: a.data.topics.map((t) => t.id),
+  publishedAt: a.data.publishedAt,
+});
+const relatedIds = new Set(pickRelated(toRelatable(article), all.map(toRelatable), 4).map((r) => r.id));
+const related = all.filter((a) => relatedIds.has(a.id));
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: cat.label, path: `/${d.category}/` },
+  { name: d.title, path },
+];
+const img = d.image ? (d.image.src.startsWith('http') ? d.image.src : url(d.image.src)) : null;
+---
+
+<BaseLayout
+  title={d.seo.metaTitle ?? d.title}
+  description={d.seo.metaDescription ?? d.summary}
+  image={ogImage}
+  imageAlt={d.image?.alt}
+  type="article"
+  publishedAt={d.publishedAt}
+  updatedAt={d.updatedAt}
+  section={cat.label}
+  tags={d.tags}
+  noindex={d.seo.noindex || d.sample}
+  canonical={d.seo.canonical}
+  jsonLd={[
+    breadcrumbLd(crumbs, Astro.site),
+    newsArticleLd(
+      {
+        title: d.title,
+        summary: d.summary,
+        path,
+        image: ogImage,
+        publishedAt: d.publishedAt,
+        updatedAt: d.updatedAt,
+        authorName: author?.data.name ?? 'Editorial Desk',
+        authorPath: `/authors/${d.author.id}/`,
+        section: cat.label,
+        tags: d.tags,
+        sources: d.sources,
+      },
+      Astro.site,
+    ),
+  ]}
+>
+  <div class="container-site py-8">
+    <Breadcrumbs items={crumbs} />
+
+    <div class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <article data-pagefind-body data-pagefind-filter={`type:Article`} data-pagefind-meta={`category:${cat.label}`}>
+        <header>
+          <a href={url(`/${d.category}/`)} class="kicker hover:underline" style={`color:${cat.color}`} data-pagefind-filter="category">{cat.label}</a>
+          {d.kind !== 'news' && <span class="kicker ml-2 text-gold-dark">· {d.kind.replace('-', ' ')}</span>}
+          <h1 class="mt-2 font-serif text-3xl font-bold leading-tight text-navy sm:text-5xl">{d.title}</h1>
+          <p class="mt-4 font-serif text-xl leading-relaxed text-muted">{d.summary}</p>
+
+          <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-line py-3 text-sm text-muted">
+            {author && <span>By <a class="font-semibold text-navy hover:underline" href={url(`/authors/${author.id}/`)}>{author.data.name}</a></span>}
+            <span>Published <time datetime={d.publishedAt.toISOString()}>{formatDateTime(d.publishedAt)}</time></span>
+            {d.updatedAt && <span>Updated <time datetime={d.updatedAt.toISOString()}>{formatDateTime(d.updatedAt)}</time></span>}
+            <span>{minutes} min read</span>
+          </div>
+        </header>
+
+        {d.sample && (
+          <Notice tone="sample">
+            <strong>Sample article.</strong> This is placeholder text used to test the layout of {`The Global Meridian`}. It is not news and
+            will be removed before launch.
+          </Notice>
+        )}
+        {d.status !== 'published' && (
+          <Notice tone="draft">
+            <strong>{d.status.toUpperCase()}: not visible on the live site.</strong> Needs human review before publishing.
+          </Notice>
+        )}
+
+        {
+          img && (
+            <figure class="mt-6">
+              <img src={img} alt={d.image!.alt} width="1200" height="675" class="w-full rounded-md" loading="eager" fetchpriority="high" />
+              <figcaption class="mt-2 text-xs text-muted">
+                {d.image!.credit} ·{' '}
+                {d.image!.licenseUrl ? <a class="underline" href={d.image!.licenseUrl}>{d.image!.license}</a> : d.image!.license}
+              </figcaption>
+            </figure>
+          )
+        }
+
+        <AdSlot slot="inArticleTop" format="in-article" />
+
+        <div class="prose-site mt-6">
+          <Content />
+        </div>
+
+        <AdSlot slot="inArticleMid" format="in-article" />
+
+        <section class="mt-10 rounded-lg bg-white p-5 ring-1 ring-line" aria-labelledby="sources-h">
+          <h2 id="sources-h" class="font-serif text-lg font-bold text-navy">Sources</h2>
+          <p class="mt-1 text-sm text-muted">
+            This is an original summary. For the full original reporting, read the sources below.
+          </p>
+          <ul class="mt-3 list-disc space-y-1 pl-5 text-sm">
+            {
+              d.sources.map((s) => (
+                <li>
+                  <a class="text-navy-700 underline" href={s.url} rel="noopener nofollow" target="_blank">{s.name}</a>
+                  {s.accessedAt && <span class="text-muted"> (accessed {formatDate(s.accessedAt)})</span>}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        {
+          d.aiAssisted && (
+            <p class="mt-4 text-xs text-muted">
+              <strong>How this was made:</strong> a first draft was prepared with AI assistance from the sources listed above, then checked,
+              edited and approved by a human editor. <a class="underline" href={url('/editorial-policy/')}>Our editorial policy</a>.
+            </p>
+          )
+        }
+
+        {
+          d.corrections.length > 0 && (
+            <section class="mt-6 rounded border-l-4 border-breaking bg-white p-4" aria-labelledby="corr-h">
+              <h2 id="corr-h" class="font-bold text-navy">Corrections</h2>
+              <ul class="mt-2 space-y-1 text-sm">
+                {d.corrections.map((c) => (
+                  <li>
+                    <time datetime={c.date.toISOString()}>{formatDate(c.date)}</time>: {c.note}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <div class="mt-8 space-y-4">
+          {
+            people.length > 0 && (
+              <div class="flex flex-wrap items-center gap-2 text-sm">
+                <span class="font-semibold text-muted">People:</span>
+                {people.map((p) => (
+                  <a class="rounded-full bg-navy px-3 py-1 text-white hover:bg-navy-700" href={url(personPath(p))}>{p.data.name}</a>
+                ))}
+              </div>
+            )
+          }
+          {
+            topics.length > 0 && (
+              <div class="flex flex-wrap items-center gap-2 text-sm">
+                <span class="font-semibold text-muted">Topics:</span>
+                {topics.map((t) => (
+                  <a class="rounded-full border border-navy px-3 py-1 text-navy hover:bg-navy hover:text-white" href={url(topicPath(t))}>{t.data.name}</a>
+                ))}
+              </div>
+            )
+          }
+          {
+            d.tags.length > 0 && (
+              <div class="flex flex-wrap items-center gap-2 text-sm">
+                <span class="font-semibold text-muted">Tags:</span>
+                {d.tags.map((t) => (
+                  <a class="rounded-full border border-line bg-white px-3 py-1 hover:border-navy" href={url(`/tags/${tagSlug(t)}/`)}>#{t}</a>
+                ))}
+              </div>
+            )
+          }
+          <ShareButtons title={d.title} href={absoluteUrl(path, Astro.site)} />
+          <p class="text-xs text-muted">
+            Spotted an error? <a class="underline" href={url('/corrections/')}>Request a correction</a>.
+          </p>
+        </div>
+
+        <AdSlot slot="articleEnd" format="rectangle" />
+      </article>
+
+      <aside class="space-y-6" aria-label="Sidebar">
+        <div class="lg:sticky lg:top-4 space-y-6">
+          <AdSlot slot="sidebar" format="rectangle" />
+          <NewsletterForm compact />
+        </div>
+      </aside>
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="mt-14" aria-labelledby="related-h">
+          <SectionHeading id="related-h" title="Related stories" />
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((a) => <ArticleCard article={a} />)}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

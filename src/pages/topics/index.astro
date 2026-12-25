@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getTopics, topicPath } from '../../lib/queries';
+import { CATEGORIES } from '../../config/categories';
+import { breadcrumbLd, collectionLd } from '../../lib/seo';
+import { url } from '../../lib/url';
+
+const topics = await getTopics();
+const description = 'Ongoing stories we follow over time, each with an explainer, a timeline and every related article.';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Topics', path: '/topics/' },
+];
+---
+
+<BaseLayout title="Topics: follow the story" description={description} jsonLd={[breadcrumbLd(crumbs, Astro.site), collectionLd('Topics', description, '/topics/', Astro.site)]}>
+  <div class="container-site py-8">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="mt-4 font-serif text-4xl font-bold text-navy">Topics</h1>
+    <p class="mt-2 max-w-2xl text-muted">{description}</p>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        topics.map((t) => (
+          <article class="group relative rounded-lg bg-white p-5 ring-1 ring-line hover:ring-navy">
+            <p class="kicker" style={`color:${CATEGORIES[t.data.category].color}`}>{CATEGORIES[t.data.category].label}</p>
+            <h2 class="mt-1 font-serif text-xl font-bold text-navy">
+              <a class="headline-link after:absolute after:inset-0" href={url(topicPath(t))}>{t.data.name}</a>
+            </h2>
+            <p class="mt-2 text-sm text-muted">{t.data.description}</p>
+            {t.data.sample && <p class="mt-2 text-xs font-semibold text-gold-dark">Sample topic</p>}
+          </article>
+        ))
+      }
+    </div>
+    {topics.length === 0 && <p class="py-16 text-center text-muted">No topics yet.</p>}
+  </div>
+</BaseLayout>

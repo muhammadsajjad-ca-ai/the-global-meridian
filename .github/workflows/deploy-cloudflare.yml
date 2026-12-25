@@ -1,0 +1,55 @@
+# LIVE deploy to Cloudflare Pages: switched OFF until you follow GO-LIVE.md.
+# It only runs when the repository variable CF_PAGES_PROJECT is set.
+#
+# Needs (Settings → Secrets and variables → Actions):
+#   Secrets:   CLOUDFLARE_API_TOKEN (Cloudflare Pages: Edit), CLOUDFLARE_ACCOUNT_ID
+#   Variables: CF_PAGES_PROJECT (e.g. the-global-meridian), SITE_URL (e.g. https://www.yourdomain.com)
+#   Optional:  PUBLIC_GA_ID, PUBLIC_ADSENSE_CLIENT, PUBLIC_ADS_ENABLED, PUBLIC_NEWSLETTER_ACTION, PUBLIC_CONTACT_FORM_ACTION
+name: Deploy live (Cloudflare Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '15 3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ vars.CF_PAGES_PROJECT != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      BASE_PATH: /
+      REQUIRE_NO_SAMPLES: 'true'
+      PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
+      PUBLIC_ADSENSE_CLIENT: ${{ vars.PUBLIC_ADSENSE_CLIENT }}
+      PUBLIC_ADS_ENABLED: ${{ vars.PUBLIC_ADS_ENABLED }}
+      PUBLIC_NEWSLETTER_ACTION: ${{ vars.PUBLIC_NEWSLETTER_ACTION }}
+      PUBLIC_CONTACT_FORM_ACTION: ${{ vars.PUBLIC_CONTACT_FORM_ACTION }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Publish guards (launch mode: no sample content allowed)
+        run: npm run validate
+      - run: npm test
+      - run: npm run build
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT }} --branch=main

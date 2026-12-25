@@ -1,0 +1,63 @@
+---
+import type { Article } from '../lib/queries';
+import { articlePath } from '../lib/queries';
+import { CATEGORIES } from '../config/categories';
+import { formatDate } from '../lib/dates';
+import { url } from '../lib/url';
+
+interface Props {
+  article: Article;
+  size?: 'hero' | 'standard' | 'compact';
+  headingLevel?: 'h2' | 'h3';
+}
+const { article, size = 'standard', headingLevel = 'h3' } = Astro.props;
+const d = article.data;
+const cat = CATEGORIES[d.category];
+const href = url(articlePath(article));
+const img = d.image ? (d.image.src.startsWith('http') ? d.image.src : url(d.image.src)) : null;
+const H = headingLevel;
+const titleSize = size === 'hero' ? 'text-3xl sm:text-4xl' : size === 'standard' ? 'text-xl' : 'text-base';
+---
+
+<article class:list={['group relative flex', size === 'compact' ? 'gap-3 border-b border-line py-3 last:border-0' : 'flex-col']}>
+  {
+    size !== 'compact' && (
+      <div class:list={['overflow-hidden rounded-md', size === 'hero' ? 'aspect-[16/9]' : 'aspect-[16/10]']}>
+        {img ? (
+          <img
+            src={img}
+            alt={d.image!.alt}
+            width="1200"
+            height="675"
+            loading={size === 'hero' ? 'eager' : 'lazy'}
+            decoding="async"
+            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        ) : (
+          <div class="relative flex h-full w-full items-end bg-navy p-4" style={`background-image:linear-gradient(135deg, #0B1F3A 55%, ${cat.color} 140%)`} aria-hidden="true">
+            <svg class="absolute right-4 top-4 h-12 w-12 opacity-30" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="21" fill="none" stroke="#fff" stroke-width="3" />
+              <path d="M11 32h42" stroke="#fff" stroke-width="2.25" />
+              <ellipse cx="32" cy="32" rx="9" ry="21" fill="none" stroke="#D4A23A" stroke-width="3.25" />
+            </svg>
+            <span class="kicker text-gold">{cat.label}</span>
+          </div>
+        )}
+      </div>
+    )
+  }
+  <div class:list={[size !== 'compact' && 'mt-3', 'min-w-0']}>
+    <p class="kicker" style={`color:${cat.color}`}>
+      {d.sample && <span class="mr-1 rounded bg-gold/20 px-1 text-navy">Sample</span>}
+      {d.status !== 'published' && <span class="mr-1 rounded bg-breaking px-1 text-white">{d.status}</span>}
+      {d.kind !== 'news' ? d.kind.replace('-', ' ') : cat.label}
+    </p>
+    <H class:list={['mt-1 font-serif font-bold leading-snug text-navy', titleSize]}>
+      <a href={href} class="headline-link after:absolute after:inset-0">{d.title}</a>
+    </H>
+    {size !== 'compact' && <p class:list={['mt-2 text-muted', size === 'hero' ? 'text-lg' : 'text-sm line-clamp-3']}>{d.summary}</p>}
+    <p class="mt-2 text-xs text-muted">
+      <time datetime={d.publishedAt.toISOString()}>{formatDate(d.publishedAt)}</time>
+    </p>
+  </div>
+</article>

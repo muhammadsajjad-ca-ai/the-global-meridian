@@ -1,0 +1,31 @@
+---
+// Simple layout for About / legal / policy pages.
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbLd } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  updated?: string;
+  path: string;
+}
+const { title, description, updated, path } = Astro.props;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: title, path },
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={[breadcrumbLd(crumbs, Astro.site)]}>
+  <div class="container-site py-8">
+    <Breadcrumbs items={crumbs} />
+    <article class="mt-4 rounded-lg bg-white p-6 shadow-sm ring-1 ring-line sm:p-10">
+      <h1 class="font-serif text-3xl font-bold text-navy sm:text-4xl">{title}</h1>
+      {updated && <p class="mt-2 text-sm text-muted">Last updated: {updated}</p>}
+      <div class="prose-site mt-8">
+        <slot />
+      </div>
+    </article>
+  </div>
+</BaseLayout>

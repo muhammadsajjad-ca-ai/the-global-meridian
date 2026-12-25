@@ -1,0 +1,103 @@
+---
+// Google Consent Mode v2 + lightweight consent banner + GA4 loader.
+// Renders nothing unless Google Analytics or ads are switched on.
+// NOTE: For visitors in the EEA, UK and Switzerland, Google requires a Google-certified CMP
+// when serving AdSense. Before enabling ads, turn on AdSense "Privacy & messaging"
+// (see GO-LIVE.md); this banner then remains as the fallback for the rest of the world.
+import { FEATURES } from '../config/site';
+import { url } from '../lib/url';
+
+const gaId = FEATURES.gaId;
+const adsClient = FEATURES.adsEnabled ? FEATURES.adsenseClient : '';
+const enabled = Boolean(gaId || adsClient);
+const policyHref = url('/cookie-policy/');
+---
+
+{
+  enabled && (
+    <>
+      <script is:inline define:vars={{ gaId, adsClient }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+          analytics_storage: 'denied', wait_for_update: 500,
+        });
+        var KEY = 'tgm-consent-v1';
+        function load(src) { var s = document.createElement('script'); s.async = true; s.src = src; s.crossOrigin = 'anonymous'; document.head.appendChild(s); }
+        window.tgmApplyConsent = function (c) {
+          gtag('consent', 'update', {
+            analytics_storage: c.analytics ? 'granted' : 'denied',
+            ad_storage: c.ads ? 'granted' : 'denied',
+            ad_user_data: c.ads ? 'granted' : 'denied',
+            ad_personalization: c.ads ? 'granted' : 'denied',
+          });
+          if (c.analytics && gaId && !window.__tgmGa) {
+            window.__tgmGa = true;
+            load('https://www.googletagmanager.com/gtag/js?id=' + gaId);
+            gtag('js', new Date());
+            gtag('config', gaId, { anonymize_ip: true });
+          }
+        };
+        if (adsClient) load('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + adsClient);
+        try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) window.tgmApplyConsent(saved); } catch (e) {}
+      </script>
+
+      <div
+        id="consent-banner"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="consent-title"
+        hidden
+        class="fixed inset-x-0 bottom-0 z-50 border-t-4 border-gold bg-white p-4 shadow-2xl sm:p-6"
+      >
+        <div class="container-site flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-3xl text-sm">
+            <h2 id="consent-title" class="font-serif text-lg font-bold text-navy">Your privacy choices</h2>
+            <p class="mt-1">
+              We use cookies to measure readership and, where enabled, to show ads that keep our journalism free. You can accept
+              all, reject non-essential cookies, or choose. <a class="underline" href={policyHref}>Cookie policy</a>.
+            </p>
+            <fieldset class="mt-3 flex flex-wrap gap-4" id="consent-choices" hidden>
+              <legend class="sr-only">Choose cookie categories</legend>
+              <label class="inline-flex items-center gap-2"><input type="checkbox" checked disabled /> Essential</label>
+              <label class="inline-flex items-center gap-2"><input type="checkbox" id="consent-analytics" /> Analytics</label>
+              <label class="inline-flex items-center gap-2"><input type="checkbox" id="consent-ads" /> Personalised ads</label>
+            </fieldset>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-consent="reject" class="rounded border border-navy px-4 py-2 text-sm font-semibold text-navy">Reject non-essential</button>
+            <button type="button" data-consent="customize" class="rounded border border-navy px-4 py-2 text-sm font-semibold text-navy">Choose</button>
+            <button type="button" data-consent="accept" class="rounded bg-navy px-4 py-2 text-sm font-semibold text-white">Accept all</button>
+          </div>
+        </div>
+      </div>
+
+      <script is:inline>
+        (function () {
+          var KEY = 'tgm-consent-v1';
+          var banner = document.getElementById('consent-banner');
+          var choices = document.getElementById('consent-choices');
+          if (!banner) return;
+          function save(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} window.tgmApplyConsent(c); banner.hidden = true; }
+          var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+          if (!saved) banner.hidden = false;
+          banner.addEventListener('click', function (e) {
+            var t = e.target.closest('[data-consent]'); if (!t) return;
+            var a = t.getAttribute('data-consent');
+            if (a === 'accept') save({ analytics: true, ads: true });
+            if (a === 'reject') save({ analytics: false, ads: false });
+            if (a === 'customize') {
+              if (choices.hidden) { choices.hidden = false; t.textContent = 'Save choices'; }
+              else save({ analytics: document.getElementById('consent-analytics').checked, ads: document.getElementById('consent-ads').checked });
+            }
+          });
+          document.addEventListener('click', function (e) {
+            if (e.target.closest('[data-open-consent]')) { banner.hidden = false; banner.querySelector('button').focus(); }
+          });
+        })();
+      </script>
+    </>
+  )
+}

@@ -1,0 +1,45 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles } from '../../lib/queries';
+import { breadcrumbLd } from '../../lib/seo';
+import { absoluteUrl } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const authors = await getCollection('authors');
+  return authors.map((author) => ({ params: { slug: author.id }, props: { author } }));
+}
+interface Props {
+  author: CollectionEntry<'authors'>;
+}
+const { author } = Astro.props;
+const a = author.data;
+const path = `/authors/${author.id}/`;
+const articles = (await getArticles()).filter((x) => x.data.author.id === author.id).slice(0, 24);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: a.name, path },
+];
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: { '@type': 'Person', name: a.name, jobTitle: a.role, description: a.bio, url: absoluteUrl(path, Astro.site), ...(a.social.length ? { sameAs: a.social } : {}) },
+};
+---
+
+<BaseLayout title={`${a.name}, ${a.role}`} description={a.bio} type="profile" jsonLd={[breadcrumbLd(crumbs, Astro.site), personLd]}>
+  <div class="container-site py-8">
+    <Breadcrumbs items={crumbs} />
+    <header class="mt-4 rounded-lg bg-white p-6 ring-1 ring-line">
+      <p class="kicker text-gold-dark">{a.role}</p>
+      <h1 class="font-serif text-4xl font-bold text-navy">{a.name}</h1>
+      <p class="mt-3 max-w-3xl text-muted">{a.bio}</p>
+    </header>
+    <h2 class="mt-10 font-serif text-2xl font-bold text-navy">Latest from {a.name}</h2>
+    <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {articles.map((x) => <ArticleCard article={x} />)}
+    </div>
+  </div>
+</BaseLayout>

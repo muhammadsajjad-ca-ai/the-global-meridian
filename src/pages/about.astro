@@ -1,0 +1,39 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<PageLayout title="About us" description={`About ${SITE.name}: who we are, what we cover and how we work.`} path="/about/">
+  <p class="text-xl"><strong>{SITE.name}</strong> is an independent, English-language news site with one promise: <em>{SITE.tagline}</em></p>
+
+  <h2>What we do</h2>
+  <p>
+    The news moves fast and is often confusing. We pick the stories that matter around the world: politics, business, technology,
+    science, sport, entertainment and the people at the centre of them. We explain each one in plain language: what happened, why it
+    matters, the background you need, and what is likely to happen next.
+  </p>
+
+  <h2>What makes us different</h2>
+  <ul>
+    <li><strong>Clarity over noise.</strong> No jargon, no clickbait, no outrage for its own sake.</li>
+    <li><strong>Always sourced.</strong> Every story links to the original reporting and official documents we relied on.</li>
+    <li><strong>Human-reviewed.</strong> We use technology to help us work faster, but a human editor checks and approves everything before it is published.</li>
+    <li><strong>Fair to everyone.</strong> We report on politicians, public figures and celebrities accurately and without speculation about their private lives.</li>
+  </ul>
+
+  <h2>How we are funded</h2>
+  <p>
+    {SITE.name} is free to read and is supported by advertising. Advertisers have no influence over our coverage. Ads are always clearly
+    labelled as advertisements.
+  </p>
+
+  <h2>Our standards</h2>
+  <p>
+    Read our <a href={url('/editorial-policy/')}>editorial policy</a> to see how we choose, write, check and correct stories, including how we
+    use AI tools. If we get something wrong, we fix it openly on our <a href={url('/corrections/')}>corrections page</a>.
+  </p>
+
+  <h2>Get in touch</h2>
+  <p>Questions, tips and feedback are welcome. <a href={url('/contact/')}>Contact us</a>.</p>
+</PageLayout>

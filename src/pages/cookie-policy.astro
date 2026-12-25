@@ -1,0 +1,25 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<PageLayout title="Cookie policy" description={`Which cookies ${SITE.name} uses and how to control them.`} path="/cookie-policy/" updated="25 December 2026">
+  <p>Cookies are small files stored by your browser. We use as few as possible, and non-essential cookies are only set with your consent.</p>
+
+  <table>
+    <thead>
+      <tr><th>Type</th><th>Purpose</th><th>Set by</th><th>Consent needed?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Essential (local storage)</td><td>Remembers your cookie choices</td><td>{SITE.name}</td><td>No</td></tr>
+      <tr><td>Analytics</td><td>Counts visits and shows which pages are useful (Google Analytics 4)</td><td>Google</td><td>Yes</td></tr>
+      <tr><td>Advertising</td><td>Shows and measures ads, and may personalise them (Google AdSense)</td><td>Google and partners</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Changing your choice</h2>
+  <p>Use the "Cookie settings" link in the footer at any time. You can also delete cookies in your browser settings.</p>
+
+  <h2>Visitors in the EEA, UK and Switzerland</h2>
+  <p>When advertising is enabled, you will see a consent message from a Google-certified consent management platform that lets you choose how your data is used for ads.</p>
+</PageLayout>

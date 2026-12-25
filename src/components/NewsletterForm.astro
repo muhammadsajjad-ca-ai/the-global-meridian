@@ -1,0 +1,47 @@
+---
+// Works with any provider that accepts a plain HTML form POST (Buttondown, MailerLite, Beehiiv, Kit…).
+// Set PUBLIC_NEWSLETTER_ACTION to the provider's form URL. Until then the form shows "launching soon".
+import { FEATURES } from '../config/site';
+import { url } from '../lib/url';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const action = FEATURES.newsletterAction;
+const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section class:list={['rounded-lg bg-navy text-paper', compact ? 'p-5' : 'p-6 sm:p-8']} aria-labelledby={`${id}-title`}>
+  <p class="kicker text-gold">Free daily briefing</p>
+  <h2 id={`${id}-title`} class:list={['mt-1 font-serif font-bold text-white', compact ? 'text-xl' : 'text-2xl sm:text-3xl']}>
+    The world, explained clearly. In your inbox.
+  </h2>
+  <p class="mt-2 text-sm text-paper/85">Five stories that matter, with context, every weekday morning. No spam; unsubscribe any time.</p>
+  {
+    action ? (
+      <form action={action} method="post" target="_blank" class="mt-4 flex flex-col gap-2 sm:flex-row">
+        <label for={`${id}-email`} class="sr-only">Email address</label>
+        <input
+          id={`${id}-email`}
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          class="w-full rounded border-0 px-4 py-3 text-ink"
+        />
+        <button type="submit" class="rounded bg-gold px-5 py-3 font-semibold text-navy hover:bg-white">
+          Subscribe
+        </button>
+      </form>
+    ) : (
+      <p class="mt-4 rounded border border-white/20 bg-white/5 px-4 py-3 text-sm">
+        Our newsletter launches with the full site. <a class="underline" href={url("/newsletter/")}>About the newsletter</a>.
+      </p>
+    )
+  }
+  <p class="mt-3 text-xs text-paper/70">
+    By subscribing you agree to our <a class="underline" href={url('/privacy/')}>privacy policy</a>.
+  </p>
+</section>

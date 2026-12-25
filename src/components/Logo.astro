@@ -1,0 +1,25 @@
+---
+interface Props {
+  variant?: 'dark' | 'light';
+  size?: 'sm' | 'md' | 'lg';
+}
+const { variant = 'dark', size = 'md' } = Astro.props;
+const light = variant === 'light';
+const mark = size === 'lg' ? 'h-14 w-14' : size === 'sm' ? 'h-9 w-9' : 'h-11 w-11';
+const word = size === 'lg' ? 'text-4xl' : size === 'sm' ? 'text-xl' : 'text-[1.7rem] sm:text-3xl';
+---
+
+<span class="inline-flex items-center gap-3">
+  <svg class={`${mark} shrink-0`} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="31" fill={light ? '#FFFFFF' : '#0B1F3A'}></circle>
+    <circle cx="32" cy="32" r="21" fill="none" stroke={light ? '#0B1F3A' : '#FFFFFF'} stroke-width="3"></circle>
+    <path d="M13.5 22h37M13.5 42h37" stroke={light ? '#0B1F3A' : '#FFFFFF'} stroke-width="1.5" stroke-linecap="round" opacity=".55"></path>
+    <path d="M11 32h42" stroke={light ? '#0B1F3A' : '#FFFFFF'} stroke-width="2.25" stroke-linecap="round"></path>
+    <ellipse cx="32" cy="32" rx="9" ry="21" fill="none" stroke="#D4A23A" stroke-width="3.25"></ellipse>
+    <path d="M32 3.5l3.2 6.3h-6.4z" fill="#D4A23A"></path>
+  </svg>
+  <span class="flex flex-col leading-none">
+    <span class={`text-[0.62rem] font-bold tracking-[0.34em] ${light ? 'text-gold' : 'text-gold-dark'}`}>THE GLOBAL</span>{" "}
+    <span class={`font-serif font-bold tracking-wide ${word} ${light ? 'text-white' : 'text-navy'}`}>MERIDIAN</span>
+  </span>
+</span>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { url } from '../lib/url';
+
+const bundlePath = url('/pagefind/');
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Search', path: '/search/' },
+];
+---
+
+<BaseLayout title="Search" description="Search every story, profile and topic on The Global Meridian." noindex>
+  <div class="container-site py-8">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="mt-4 font-serif text-4xl font-bold text-navy">Search</h1>
+    <p class="mt-2 text-muted">Search news, explainers, people profiles and topics.</p>
+    <div id="search" class="mt-6 rounded-lg bg-white p-4 ring-1 ring-line"></div>
+    <noscript><p class="mt-4">Search needs JavaScript. You can browse by section using the menu above.</p></noscript>
+    <p id="search-dev-note" class="mt-4 hidden text-sm text-muted">
+      Search works on the built site (<code>npm run build</code> then <code>npm run preview</code>), not in dev mode.
+    </p>
+  </div>
+
+  <link rel="stylesheet" href={`${bundlePath}pagefind-ui.css`} />
+  <script is:inline define:vars={{ bundlePath }}>
+    (function () {
+      var s = document.createElement('script');
+      s.src = bundlePath + 'pagefind-ui.js';
+      s.onload = function () {
+        var ui = new PagefindUI({ element: '#search', bundlePath: bundlePath, showSubResults: true, showImages: false, resetStyles: false });
+        var q = new URLSearchParams(location.search).get('q');
+        if (q) ui.triggerSearch(q);
+        var input = document.querySelector('#search input');
+        if (input) input.focus();
+      };
+      s.onerror = function () { document.getElementById('search-dev-note').classList.remove('hidden'); };
+      document.body.appendChild(s);
+    })();
+  </script>
+  <style is:global>
+    #search {
+      --pagefind-ui-primary: #0b1f3a;
+      --pagefind-ui-text: #111827;
+      --pagefind-ui-border: #e5e1d8;
+      --pagefind-ui-tag: #faf8f3;
+      --pagefind-ui-font: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+// Plain share links: no third-party scripts, no tracking pixels.
+interface Props {
+  title: string;
+  href: string;
+}
+const { title, href } = Astro.props;
+const u = encodeURIComponent(href);
+const t = encodeURIComponent(title);
+const links = [
+  { name: 'X', url: `https://twitter.com/intent/tweet?url=${u}&text=${t}` },
+  { name: 'Facebook', url: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  { name: 'LinkedIn', url: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { name: 'WhatsApp', url: `https://wa.me/?text=${t}%20${u}` },
+  { name: 'Email', url: `mailto:?subject=${t}&body=${u}` },
+];
+---
+
+<div class="flex flex-wrap items-center gap-2 text-sm">
+  <span class="font-semibold text-muted">Share:</span>
+  {
+    links.map((l) => (
+      <a class="rounded-full border border-line bg-white px-3 py-1 hover:border-navy" href={l.url} target="_blank" rel="noopener noreferrer">
+        {l.name}
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    ))
+  }
+</div>
