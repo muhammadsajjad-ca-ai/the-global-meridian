@@ -16,6 +16,25 @@ export interface GuardOptions {
   maxSharedRun?: number;
 }
 
+/** Sites run by the same organisation count as ONE source (e.g. Wikipedia + Wikidata). */
+const SAME_ORG: [RegExp, string][] = [[/(^|\.)(wikipedia|wikidata|wikimedia|wikiquote|wikisource)\.org$/, 'wikimedia']];
+
+export function independentSourceCount(sources: { url: string }[]): number {
+  const orgs = new Set(
+    sources.map((s) => {
+      let host: string;
+      try {
+        host = new URL(s.url).hostname.replace(/^www\./, '');
+      } catch {
+        return s.url;
+      }
+      for (const [re, org] of SAME_ORG) if (re.test(host)) return org;
+      return host;
+    }),
+  );
+  return orgs.size;
+}
+
 export function checkArticle(doc: GuardInput, opts: GuardOptions = {}): string[] {
   const { data, body, file } = doc;
   const errors: string[] = [];
@@ -30,20 +49,16 @@ export function checkArticle(doc: GuardInput, opts: GuardOptions = {}): string[]
   if (!data.reviewedAt) err('published without reviewedAt');
 
   const sens: string[] = Array.isArray(data.sensitivity) ? data.sensitivity : [];
-  const sensitive = sens.includes('political') || sens.includes('breaking');
-  if (sensitive) {
-    if (!data.secondReviewBy) err('political/breaking story needs secondReviewBy');
+  const political = sens.includes('political');
+  const breaking = sens.includes('breaking');
+  // Evergreen explainers and profiles: 1 reviewer + 2 independent sources is enough.
+  // Political NEWS/analysis and ANY breaking story: also need a second, different reviewer.
+  const evergreen = data.kind === 'explainer' || data.kind === 'profile-feature';
+  const needsSecondReviewer = breaking || (political && !evergreen);
+  if (political || breaking) {
+    if (needsSecondReviewer && !data.secondReviewBy) err('political/breaking news story needs secondReviewBy');
     if (data.secondReviewBy && data.secondReviewBy === data.reviewedBy) err('secondReviewBy must be a different person from reviewedBy');
-    const hosts = new Set(
-      (data.sources ?? []).map((s: { url: string }) => {
-        try {
-          return new URL(s.url).hostname.replace(/^www\./, '');
-        } catch {
-          return s.url;
-        }
-      }),
-    );
-    if (hosts.size < 2) err('political/breaking story needs at least 2 independent sources (different websites)');
+    if (independentSourceCount(data.sources ?? []) < 2) err('political/breaking story needs at least 2 independent sources (different organisations)');
   }
 
   const text = `${data.title ?? ''}\n${data.summary ?? ''}\n${body}`;

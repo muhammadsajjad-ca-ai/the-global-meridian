@@ -23,12 +23,13 @@
      ```
 4. **Political or breaking stories** (`sensitivity` includes `political` or `breaking`):
    - Add a **second source from a different website**.
-   - A **second editor** checks the story and adds `secondReviewBy: "Their Name"`.
+   - For political **news** and any **breaking** story, a **second editor** checks it and adds `secondReviewBy: "Their Name"`. (Evergreen explainers and profiles with `kind: explainer` or `kind: profile-feature` need one reviewer + 2 independent sources.)
 5. **Merge the PR.** CI must be green. The site rebuilds and deploys automatically in about 2 minutes.
 
 ## What CI blocks (you'll see a red ✖ with the reason)
 - Published without `reviewedBy` / `reviewedAt`
-- Political or breaking story without a second reviewer (a different person) and 2 sources from different websites
+- Political or breaking story with fewer than 2 independent sources (Wikipedia + Wikidata count as one)
+- Political news or any breaking story without a second reviewer (a different person)
 - Leftover `[VERIFY]` or `[EDITOR]` markers
 - More than 12 consecutive words copied from the source text
 - An image without alt text, credit or license

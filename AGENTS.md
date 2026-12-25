@@ -2,7 +2,7 @@
 
 ## Non-negotiable rules
 - Never set `status: published` on content yourself. Only human editors publish. Feed-robot output is always `status: draft`.
-- Never weaken `scripts/lib/guards.ts` (reviewer, 2 sources + second reviewer for political/breaking, `[VERIFY]` markers, copy guard).
+- Never weaken `scripts/lib/guards.ts` (reviewer; 2 independent sources for anything political/breaking; second reviewer for political news and breaking stories; `[VERIFY]` markers; copy guard). The one-reviewer rule for evergreen explainers/profiles was approved by the owner on 2026-12-25.
 - Never write news facts, quotes or people facts from memory. Sample content must be `sample: true` and clearly fictional.
 - Internal links must use `url()` from `src/lib/url.ts` (the site runs under a base path on GitHub Pages).
 - Feature switches live in `src/config/site.ts`; secrets only in GitHub/Cloudflare settings, never in the repo.

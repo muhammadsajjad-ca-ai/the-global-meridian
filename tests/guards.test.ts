@@ -69,4 +69,40 @@ describe('publish guards', () => {
   it('blocks sample content in launch mode', () => {
     expect(checkArticle({ file: 'a.md', data: { ...base, sample: true }, body: '' }, { requireNoSamples: true }).join()).toMatch(/sample/);
   });
+
+  it('lets a political EXPLAINER publish with one reviewer and 2 independent sources', () => {
+    const data = {
+      ...base,
+      kind: 'explainer',
+      sensitivity: ['political'],
+      sources: [
+        { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/NATO' },
+        { name: 'NATO', url: 'https://www.nato.int/' },
+      ],
+    };
+    expect(checkArticle({ file: 'a.md', data, body: 'ok' })).toEqual([]);
+  });
+
+  it('still needs a second reviewer for political NEWS', () => {
+    const data = { ...base, kind: 'news', sensitivity: ['political'], sources: [{ name: 'A', url: 'https://a.example' }, { name: 'B', url: 'https://b.example' }] };
+    expect(checkArticle({ file: 'a.md', data, body: 'ok' }).join()).toMatch(/secondReviewBy/);
+  });
+
+  it('still needs a second reviewer for BREAKING stories, even explainers', () => {
+    const data = { ...base, kind: 'explainer', sensitivity: ['breaking'], sources: [{ name: 'A', url: 'https://a.example' }, { name: 'B', url: 'https://b.example' }] };
+    expect(checkArticle({ file: 'a.md', data, body: 'ok' }).join()).toMatch(/secondReviewBy/);
+  });
+
+  it('counts Wikipedia + Wikidata as ONE organisation', () => {
+    const data = {
+      ...base,
+      kind: 'explainer',
+      sensitivity: ['political'],
+      sources: [
+        { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/X' },
+        { name: 'Wikidata', url: 'https://www.wikidata.org/wiki/Q1' },
+      ],
+    };
+    expect(checkArticle({ file: 'a.md', data, body: 'ok' }).join()).toMatch(/2 independent sources/);
+  });
 });
