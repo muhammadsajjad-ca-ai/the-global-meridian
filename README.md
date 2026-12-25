@@ -44,7 +44,7 @@
 Prerequisites: [Node.js 24 LTS](https://nodejs.org) and [Git](https://git-scm.com). Optional: [GitHub CLI](https://cli.github.com).
 
 ```bash
-git clone https://github.com/sajjadahmed123ca-ai/the-global-meridian.git
+git clone https://github.com/muhammadsajjad-ca-ai/the-global-meridian.git
 cd the-global-meridian
 npm install
 npm run dev          # open http://localhost:4321
