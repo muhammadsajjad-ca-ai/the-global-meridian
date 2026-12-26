@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/central-bank.webp
   alt: "The Federal Reserve building"
-  credit: "Photo: Dan Smith via Wikimedia Commons"
+  credit: "Image: Dan Smith via Wikimedia Commons"
   license: "CC BY-SA 2.5"
   licenseUrl: https://creativecommons.org/licenses/by-sa/2.5
   sourceUrl: https://commons.wikimedia.org/wiki/File:Federal_Reserve.jpg

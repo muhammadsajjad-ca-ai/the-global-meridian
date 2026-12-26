@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/wto.webp
   alt: "Delegates at the Fourth Global Review of Aid for Trade meeting"
-  credit: "Photo: World Trade Organization from Switzerland via Wikimedia Commons"
+  credit: "Image: World Trade Organization from Switzerland via Wikimedia Commons"
   license: "CC BY-SA 2.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/2.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Fourth_Global_Review_of_Aid_for_Trade_1691_(9237986689).jpg

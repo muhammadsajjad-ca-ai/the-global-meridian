@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/cricket-world-cup.webp
   alt: "A cricket match between Bangladesh and Ireland"
-  credit: "Photo: reivax from Washington, DC, USA via Wikimedia Commons"
+  credit: "Image: reivax from Washington, DC, USA via Wikimedia Commons"
   license: "CC BY-SA 2.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/2.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Bangladesh_v._Ireland_(5522416435).jpg

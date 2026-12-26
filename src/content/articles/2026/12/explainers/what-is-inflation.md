@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/inflation.webp
   alt: "Chart of consumer price index (CPI) inflation figures"
-  credit: "Photo: me via Wikimedia Commons"
+  credit: "Image: a Wikimedia Commons contributor via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:Cpis.PNG
 status: published

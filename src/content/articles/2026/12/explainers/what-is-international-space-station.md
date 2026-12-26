@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/international-space-station.webp
   alt: "The International Space Station seen from a SpaceX Crew Dragon spacecraft"
-  credit: "Photo: NASA via Wikimedia Commons"
+  credit: "Image: NASA via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5_(cropped).jpg
 status: published

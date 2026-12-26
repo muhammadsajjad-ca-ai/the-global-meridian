@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/nato.webp
   alt: "Leaders gathered at the NATO Summit in 2021"
-  credit: "Photo: Влада на Република Северна Македонија via Wikimedia Commons"
+  credit: "Image: Влада на Република Северна Македонија via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:%D0%9D%D0%90%D0%A2%D0%9E_%D0%A1%D0%B0%D0%BC%D0%B8%D1%82_2021_NATO_Summit_2021_-14.06.2021-_(51245988182).jpg
 status: published

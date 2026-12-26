@@ -22,7 +22,7 @@ sources:
 image:
   src: /images/topics/international-court-of-justice.webp
   alt: "The Peace Palace in The Hague, seat of the International Court of Justice, photographed in 2006"
-  credit: "Photo: International Court of Justice; originally uploaded by Yeu Ninje at en.wikipedia. via Wikimedia Commons"
+  credit: "Image: International Court of Justice via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:International_Court_of_Justice_HQ_2006.jpg
 status: published

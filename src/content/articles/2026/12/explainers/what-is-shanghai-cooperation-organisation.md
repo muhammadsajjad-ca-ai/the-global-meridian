@@ -24,7 +24,7 @@ sources:
 image:
   src: /images/topics/shanghai-cooperation-organisation.webp
   alt: "Leaders at the Shanghai Cooperation Organisation summit on 10 June 2018"
-  credit: "Photo: kremlin.ru via Wikimedia Commons"
+  credit: "Image: kremlin.ru via Wikimedia Commons"
   license: "CC BY 4.0"
   licenseUrl: https://creativecommons.org/licenses/by/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:SCO_summit_(2018-06-10)_1.jpg

@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/marvel-cinematic-universe.webp
   alt: "The Avengers Station exhibition in Las Vegas"
-  credit: "Photo: Steven Lek via Wikimedia Commons"
+  credit: "Image: Steven Lek via Wikimedia Commons"
   license: "CC BY-SA 4.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Avengers_Station_Las_Vegas_2019.jpg

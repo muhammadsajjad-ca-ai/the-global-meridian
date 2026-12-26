@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/black-hole.webp
   alt: "Image of the black hole at the centre of the galaxy Messier 87"
-  credit: "Photo: Event Horizon Telescope, uploader cropped and converted TIF to JPG via Wikimedia Commons"
+  credit: "Image: Event Horizon Telescope via Wikimedia Commons"
   license: "CC BY 4.0"
   licenseUrl: https://creativecommons.org/licenses/by/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg

@@ -22,7 +22,7 @@ sources:
 image:
   src: /images/topics/perseverance-rover.webp
   alt: "The Perseverance rover on the surface of Mars in a self-portrait"
-  credit: "Photo: NASA/JPL-Caltech via Wikimedia Commons"
+  credit: "Image: NASA/JPL-Caltech via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:Perseverance-Selfie-at-Rochette-Horizontal-V2.gif
 status: published

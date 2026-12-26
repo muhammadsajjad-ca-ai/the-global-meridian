@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/blockchain.webp
   alt: "Diagram of a blockchain showing linked blocks"
-  credit: "Photo: Original: Theymos from Bitcoin wiki Vector: Razorbliss via Wikimedia Commons"
+  credit: "Image: Theymos (original), Razorbliss (vector) via Wikimedia Commons"
   license: "CC BY 3.0"
   licenseUrl: https://creativecommons.org/licenses/by/3.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Blockchain.svg

@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/formula-one.webp
   alt: "Formula One cars racing into the first corner at the 2018 Austrian Grand Prix"
-  credit: "Photo: https://www.flickr.com/photos/pedrik via Wikimedia Commons"
+  credit: "Image: pedrik (Flickr) via Wikimedia Commons"
   license: "CC BY 2.0"
   licenseUrl: https://creativecommons.org/licenses/by/2.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:2018_Austrian_Grand_Prix_turn_1_(43147259711).jpg

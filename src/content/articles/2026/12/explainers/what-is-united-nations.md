@@ -22,7 +22,7 @@ sources:
 image:
   src: /images/topics/united-nations.webp
   alt: "US Secretary of State John Kerry speaking to delegates at the United Nations in New York before the signing of the COP21 climate agreement"
-  credit: "Photo: U.S. Department of State from United States via Wikimedia Commons"
+  credit: "Image: U.S. Department of State from United States via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:Secretary_Kerry_Addresses_Delegates_Before_Signing_the_COP21_Climate_Change_Agreement_on_Earth_Day_in_New_York_(26514585581).jpg
 status: published

@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/electric-vehicle.webp
   alt: "A tram on a street in Milan"
-  credit: "Photo: High Contrast via Wikimedia Commons"
+  credit: "Image: High Contrast via Wikimedia Commons"
   license: "CC BY 3.0 de"
   licenseUrl: https://creativecommons.org/licenses/by/3.0/de/deed.en
   sourceUrl: https://commons.wikimedia.org/wiki/File:Tram_in_Milan.jpg

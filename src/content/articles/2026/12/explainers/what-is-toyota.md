@@ -24,7 +24,7 @@ sources:
 image:
   src: /images/topics/toyota.webp
   alt: "Headquarters of Toyota Motor Corporation in Toyota City, Japan"
-  credit: "Photo: Tokumeigakarinoaoshima via Wikimedia Commons"
+  credit: "Image: Tokumeigakarinoaoshima via Wikimedia Commons"
   license: "CC0"
   licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/deed.en
   sourceUrl: https://commons.wikimedia.org/wiki/File:Headquarter_of_Toyota_Motor_Corporation_3.JPG

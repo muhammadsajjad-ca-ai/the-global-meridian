@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/vaccine.webp
   alt: "A vial and equipment associated with the smallpox vaccine"
-  credit: "Photo: Photo Credit: James Gathany Content Providers(s): CDC via Wikimedia Commons"
+  credit: "Image: James Gathany, CDC via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:Smallpox_vaccine.jpg
 status: published

@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/cloud-computing.webp
   alt: "Diagram illustrating cloud computing"
-  credit: "Photo: Sam Johnston via Wikimedia Commons"
+  credit: "Image: Sam Johnston via Wikimedia Commons"
   license: "CC BY-SA 3.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/3.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Cloud_computing.svg

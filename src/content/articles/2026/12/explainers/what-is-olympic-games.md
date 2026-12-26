@@ -22,7 +22,7 @@ sources:
 image:
   src: /images/topics/olympic-games.webp
   alt: "The Olympic flag with its five interlocking rings"
-  credit: "Photo: Original author: Pierre de Coubertin (1863-1937) via Wikimedia Commons"
+  credit: "Image: Pierre de Coubertin (original design) via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:Olympic_flag.svg
 status: published

@@ -19,7 +19,7 @@ sources:
 image:
   src: /images/topics/smartphone.webp
   alt: "Several Android smartphones"
-  credit: "Photo: Samsung Galaxy Note 10 &amp; Google via Wikimedia Commons"
+  credit: "Image: Samsung Galaxy Note 10 & Google via Wikimedia Commons"
   license: "CC BY 3.0"
   licenseUrl: https://creativecommons.org/licenses/by/3.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Android_phones.jpg

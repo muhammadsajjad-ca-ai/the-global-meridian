@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/imf.webp
   alt: "The International Monetary Fund headquarters building"
-  credit: "Photo: International Monetary Fund via Wikimedia Commons"
+  credit: "Image: International Monetary Fund via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:IMF_building_HR.jpg
 status: published

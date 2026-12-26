@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/g7.webp
   alt: "Leaders at the 2026 G7 meeting in France"
-  credit: "Photo: Dati Bendo / European Union via Wikimedia Commons"
+  credit: "Image: Dati Bendo / European Union via Wikimedia Commons"
   license: "CC BY 4.0"
   licenseUrl: https://creativecommons.org/licenses/by/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:2026_G7_meeting_in_France.jpg

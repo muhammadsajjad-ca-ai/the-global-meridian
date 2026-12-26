@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/semiconductor.webp
   alt: "Outlines of various semiconductor device packages"
-  credit: "Photo: Nimal udayanga 12 via Wikimedia Commons"
+  credit: "Image: Nimal udayanga 12 via Wikimedia Commons"
   license: "CC BY-SA 4.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Semiconductor_outlines.jpg

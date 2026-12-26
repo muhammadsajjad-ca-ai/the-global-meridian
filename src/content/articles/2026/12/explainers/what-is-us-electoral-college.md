@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/us-electoral-college.webp
   alt: "Historic image of the New York electoral college casting its vote for Harrison"
-  credit: "Photo: Unknown author via Wikimedia Commons"
+  credit: "Image: Unknown author via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:New_York_electoral_college_casting_vote_for_Harrison_-_DPLA_-_c4d90aa3c45b2c8142c6c52235bf2645_(cropped).jpg
 status: published

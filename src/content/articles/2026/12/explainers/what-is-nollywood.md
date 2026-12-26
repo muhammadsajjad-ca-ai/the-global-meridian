@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/nollywood.webp
   alt: "A film crew shooting a Nollywood movie in Awka, Nigeria"
-  credit: "Photo: Bestvillage via Wikimedia Commons"
+  credit: "Image: Bestvillage via Wikimedia Commons"
   license: "CC BY-SA 4.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Shooting_a_nollywood_movie_in_Awka.jpg

@@ -22,7 +22,7 @@ sources:
 image:
   src: /images/topics/james-webb-space-telescope.webp
   alt: "A model of the James Webb Space Telescope spacecraft"
-  credit: "Photo: NASA via Wikimedia Commons"
+  credit: "Image: NASA via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:JWST_spacecraft_model_2.png
 status: published

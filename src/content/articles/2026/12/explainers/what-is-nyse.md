@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/nyse.webp
   alt: "The New York Stock Exchange building in New York City"
-  credit: "Photo: chensiyuan via Wikimedia Commons"
+  credit: "Image: chensiyuan via Wikimedia Commons"
   license: "CC BY-SA 4.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Nyse_2009g.JPG

@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/golden-globe-awards.webp
   alt: "A Golden Globe award trophy"
-  credit: "Photo: Mavelus via Wikimedia Commons"
+  credit: "Image: Mavelus via Wikimedia Commons"
   license: "CC BY-SA 4.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Golden_Globe.jpg

@@ -19,7 +19,7 @@ sources:
 image:
   src: /images/topics/climate-change.webp
   alt: "Chart of carbon dioxide levels in the atmosphere over the past 800,000 years"
-  credit: "Photo: Femke Nijsse via Wikimedia Commons"
+  credit: "Image: Femke Nijsse via Wikimedia Commons"
   license: "CC BY-SA 3.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/3.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Carbon_Dioxide_800kyr.svg

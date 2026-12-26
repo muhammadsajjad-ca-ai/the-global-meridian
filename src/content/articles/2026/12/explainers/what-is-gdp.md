@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/gdp.webp
   alt: "World map shaded by gross domestic product, based on World Bank data"
-  credit: "Photo: Infographic: Our World in DataData: Eurostat, OECD, IMF, and World Bank (2026) – with minor processing by Our World in D via Wikimedia Commons"
+  credit: "Image: Our World in Data (data: Eurostat, OECD, IMF, World Bank) via Wikimedia Commons"
   license: "CC BY 4.0"
   licenseUrl: https://creativecommons.org/licenses/by/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Gdp-worldbank.svg

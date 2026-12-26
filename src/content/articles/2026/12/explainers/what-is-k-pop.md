@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/k-pop.webp
   alt: "Members of K-pop boy bands on stage"
-  credit: "Photo: A1candidate via Wikimedia Commons"
+  credit: "Image: A1candidate via Wikimedia Commons"
   license: "CC BY-SA 3.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/3.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:K-pop_boybands.jpg

@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/european-parliament.webp
   alt: "The European Parliament in session in 1985"
-  credit: "Photo: Olaf Kosinsky via Wikimedia Commons"
+  credit: "Image: Olaf Kosinsky via Wikimedia Commons"
   license: "CC BY-SA 3.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/3.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Europa_Parlament_1985.jpg

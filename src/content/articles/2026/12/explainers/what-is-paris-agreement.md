@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/paris-agreement.webp
   alt: "Logo of the Paris Agreement on climate change"
-  credit: "Photo: L.tak via Wikimedia Commons"
+  credit: "Image: L.tak via Wikimedia Commons"
   license: "CC BY-SA 4.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:ParisAgreement.svg

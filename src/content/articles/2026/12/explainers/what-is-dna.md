@@ -19,7 +19,7 @@ sources:
 image:
   src: /images/topics/dna.webp
   alt: "Animated model of the twisted double helix structure of DNA"
-  credit: "Photo: brian0918&amp;#153; via Wikimedia Commons"
+  credit: "Image: brian0918 via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:DNA_animation.gif
 status: published

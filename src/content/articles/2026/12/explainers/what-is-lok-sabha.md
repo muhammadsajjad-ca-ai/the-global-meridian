@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/lok-sabha.webp
   alt: "The Parliament of India building in New Delhi"
-  credit: "Photo: KuwarOnline via Wikimedia Commons"
+  credit: "Image: KuwarOnline via Wikimedia Commons"
   license: "CC BY-SA 3.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/3.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:ParliamentOfIndia.jpg

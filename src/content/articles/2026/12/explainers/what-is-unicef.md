@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/unicef.webp
   alt: "A UNICEF School-in-a-Box kit of basic school supplies for one teacher and 80 students"
-  credit: "Photo: heb@Wikimedia Commons (mail) via Wikimedia Commons"
+  credit: "Image: heb via Wikimedia Commons"
   license: "CC BY-SA 3.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/3.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:1_school_in_a_box.jpg

@@ -22,7 +22,7 @@ sources:
 image:
   src: /images/topics/5g.webp
   alt: "A Samsung Galaxy Note 10 5G smartphone"
-  credit: "Photo: NOTE PHONE via Wikimedia Commons"
+  credit: "Image: NOTE PHONE via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Note_10_(5G).jpg
 status: published

@@ -22,7 +22,7 @@ sources:
 image:
   src: /images/topics/red-cross.webp
   alt: "The International Committee of the Red Cross building in Geneva"
-  credit: "Photo: Torbjorn Toby Jorgensen via Wikimedia Commons"
+  credit: "Image: Torbjorn Toby Jorgensen via Wikimedia Commons"
   license: "CC BY-SA 2.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/2.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:International_Committee_of_the_Red_Cross,_Geneva_(46907115094).jpg

@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/eurovision.webp
   alt: "Performers on stage during the interval act of the Eurovision Song Contest 2016 grand final"
-  credit: "Photo: Albin Olsson via Wikimedia Commons"
+  credit: "Image: Albin Olsson via Wikimedia Commons"
   license: "CC BY-SA 4.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:ESC2016_Grand_Final_Interval_Act_18.jpg

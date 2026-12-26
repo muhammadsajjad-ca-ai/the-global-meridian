@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/uk-parliament.webp
   alt: "The Houses of Parliament in London seen from across the river"
-  credit: "Photo: Adrian Pingstone (talk · contribs) via Wikimedia Commons"
+  credit: "Image: Adrian Pingstone via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:Houses.of.parliament.overall.arp.jpg
 status: published

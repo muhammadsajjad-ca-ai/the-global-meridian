@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/world-bank.webp
   alt: "The World Bank building in Washington, D.C."
-  credit: "Photo: Shiny Things via Wikimedia Commons"
+  credit: "Image: Shiny Things via Wikimedia Commons"
   license: "CC BY 2.0"
   licenseUrl: https://creativecommons.org/licenses/by/2.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:World_Bank_building_at_Washington.jpg

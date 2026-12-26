@@ -22,7 +22,7 @@ sources:
 image:
   src: /images/topics/african-union.webp
   alt: "The flag of the African Union"
-  credit: "Photo: African Union - supranational union in Africa via Wikimedia Commons"
+  credit: "Image: African Union via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:Flag_of_the_African_Union.svg
 status: published

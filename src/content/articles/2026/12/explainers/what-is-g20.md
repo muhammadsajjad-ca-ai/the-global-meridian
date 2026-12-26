@@ -22,7 +22,7 @@ sources:
 image:
   src: /images/topics/g20.webp
   alt: "Group photo of leaders at the G20 summit hosted by South Africa"
-  credit: "Photo: 内閣広報室 / Cabinet Public Affairs Office via Wikimedia Commons"
+  credit: "Image: 内閣広報室 / Cabinet Public Affairs Office via Wikimedia Commons"
   license: "CC BY 4.0"
   licenseUrl: https://creativecommons.org/licenses/by/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:G20_South_Africa_leaders_photo_000186343.jpg

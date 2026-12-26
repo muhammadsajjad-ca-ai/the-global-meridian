@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/artificial-intelligence.webp
   alt: "An artificial intelligence icon created with the DALL-E 3 image generator"
-  credit: "Photo: JPxG via Wikimedia Commons"
+  credit: "Image: JPxG via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:Dall-e_3_(jan_%2724)_artificial_intelligence_icon.png
 status: published

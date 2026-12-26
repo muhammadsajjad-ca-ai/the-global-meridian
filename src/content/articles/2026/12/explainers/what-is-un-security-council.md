@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/un-security-council.webp
   alt: "A meeting of the UN Security Council on 16 November 2023"
-  credit: "Photo: Wikiweeki via Wikimedia Commons"
+  credit: "Image: Wikiweeki via Wikimedia Commons"
   license: "CC BY 4.0"
   licenseUrl: https://creativecommons.org/licenses/by/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:UN_Security_Council_Nov_16_2023.jpg

@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/academy-awards.webp
   alt: "The red carpet at the 2009 Academy Awards"
-  credit: "Photo: Greg in Hollywood (Greg Hernandez) via Wikimedia Commons"
+  credit: "Image: Greg in Hollywood (Greg Hernandez) via Wikimedia Commons"
   license: "CC BY 2.0"
   licenseUrl: https://creativecommons.org/licenses/by/2.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Red_carpet_Academy_Awards_2009.jpg

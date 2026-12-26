@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/asean.webp
   alt: "The ASEAN headquarters building in Jakarta"
-  credit: "Photo: Gunawan Kartapranata via Wikimedia Commons"
+  credit: "Image: Gunawan Kartapranata via Wikimedia Commons"
   license: "CC BY-SA 3.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/3.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:ASEAN_HQ_1.jpg

@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/bollywood.webp
   alt: "Students at a Bollywood dance class held at the White House in 2013"
-  credit: "Photo: The White House from Washington, DC via Wikimedia Commons"
+  credit: "Image: The White House from Washington, DC via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:Michelle_Obama_joins_students_for_a_Bollywood_Dance_Clinic_in_White_House.jpg
 status: published

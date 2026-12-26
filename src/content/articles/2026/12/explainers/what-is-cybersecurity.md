@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/cybersecurity.webp
   alt: "A computer secured with a physical lock"
-  credit: "Photo: Juan Pablo Olmo via Wikimedia Commons"
+  credit: "Image: Juan Pablo Olmo via Wikimedia Commons"
   license: "CC BY 2.0"
   licenseUrl: https://creativecommons.org/licenses/by/2.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Computer_locked.jpg

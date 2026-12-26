@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/large-hadron-collider.webp
   alt: "Inside the tunnel of the Large Hadron Collider at CERN"
-  credit: "Photo: Julian Herzog (Website) via Wikimedia Commons"
+  credit: "Image: Julian Herzog via Wikimedia Commons"
   license: "CC BY-SA 3.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/3.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:CERN_LHC_Tunnel1.jpg

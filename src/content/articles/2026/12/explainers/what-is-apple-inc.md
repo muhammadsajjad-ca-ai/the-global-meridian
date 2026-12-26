@@ -24,7 +24,7 @@ sources:
 image:
   src: /images/topics/apple-inc.webp
   alt: "Apple Park, the company's headquarters in Cupertino, California"
-  credit: "Photo: Arne Müseler via Wikimedia Commons"
+  credit: "Image: Arne Müseler via Wikimedia Commons"
   license: "CC BY-SA 3.0 de"
   licenseUrl: https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
   sourceUrl: https://commons.wikimedia.org/wiki/File:Apple_park_cupertino_2019.jpg

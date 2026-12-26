@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/quantum-computing.webp
   alt: "Illustration of a quantum computer"
-  credit: "Photo: Original reproduction: Jbw2, SVG version: WhiteTimberwolf via Wikimedia Commons"
+  credit: "Image: Jbw2 (original), WhiteTimberwolf (SVG version) via Wikimedia Commons"
   license: "CC BY 3.0"
   licenseUrl: https://creativecommons.org/licenses/by/3.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Quantum_computer.svg

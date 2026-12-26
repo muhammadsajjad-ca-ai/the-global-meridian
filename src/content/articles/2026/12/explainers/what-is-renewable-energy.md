@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/renewable-energy.webp
   alt: "The Andasol solar power station near Guadix, Spain"
-  credit: "Photo: kallerna via Wikimedia Commons"
+  credit: "Image: kallerna via Wikimedia Commons"
   license: "CC BY-SA 4.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Andasol_Guadix_4.jpg

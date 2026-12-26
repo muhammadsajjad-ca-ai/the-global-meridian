@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/brics.webp
   alt: "Family photo of leaders at the 15th BRICS Summit"
-  credit: "Photo: 15th BRICS SUMMIT via Wikimedia Commons"
+  credit: "Image: 15th BRICS SUMMIT via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:XV_BRICS_Summit_family_photo.jpg
 status: published

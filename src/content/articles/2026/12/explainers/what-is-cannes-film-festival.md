@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/cannes-film-festival.webp
   alt: "The 70th Cannes Film Festival in Cannes, France"
-  credit: "Photo: Gil Zetbase via Wikimedia Commons"
+  credit: "Image: Gil Zetbase via Wikimedia Commons"
   license: "CC BY-SA 4.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:70_eme_Festival_du_film_Cannes.jpg

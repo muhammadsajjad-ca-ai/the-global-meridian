@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/netflix.webp
   alt: "The Netflix button on a television remote control"
-  credit: "Photo: Paowee via Wikimedia Commons"
+  credit: "Image: Paowee via Wikimedia Commons"
   license: "CC BY 4.0"
   licenseUrl: https://creativecommons.org/licenses/by/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Google_ATV_Reference_RCU_G10_-_Netflix_button.jpg

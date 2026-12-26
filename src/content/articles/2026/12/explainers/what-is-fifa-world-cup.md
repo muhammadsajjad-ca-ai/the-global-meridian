@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/fifa-world-cup.webp
   alt: "Players warming up before the 2010 FIFA World Cup quarter-final between Uruguay and Ghana in Johannesburg"
-  credit: "Photo: Steve Evans via Wikimedia Commons"
+  credit: "Image: Steve Evans via Wikimedia Commons"
   license: "CC BY 2.0"
   licenseUrl: https://creativecommons.org/licenses/by/2.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_2010_Uruguay_Ghana.jpg

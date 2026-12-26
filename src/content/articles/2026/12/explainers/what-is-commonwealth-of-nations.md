@@ -22,7 +22,7 @@ sources:
 image:
   src: /images/topics/commonwealth-of-nations.webp
   alt: "Marlborough House in London, home of the Commonwealth Secretariat"
-  credit: "Photo: CMallwitz at English Wikipedia via Wikimedia Commons"
+  credit: "Image: CMallwitz at English Wikipedia via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:Marlborough_House.jpg
 status: published

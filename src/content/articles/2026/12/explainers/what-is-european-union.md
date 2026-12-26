@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/european-union.webp
   alt: "The flag of Europe: a circle of twelve gold stars on a blue background"
-  credit: "Photo: User:Verdy p, User:-xfi-, User:Paddu, User:Nightstallion, User:Funakoshi, User:Jeltz, User:Dbenbenn, User:Zscout370 via Wikimedia Commons"
+  credit: "Image: Verdy p and other Wikimedia Commons contributors via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:Flag_of_Europe.svg
 status: published

@@ -20,7 +20,7 @@ sources:
 image:
   src: /images/topics/internet.webp
   alt: "Chart comparing internet users per 100 people with GDP per capita"
-  credit: "Photo: HerrGeisterhuhnmann via Wikimedia Commons"
+  credit: "Image: HerrGeisterhuhnmann via Wikimedia Commons"
   license: "CC BY-SA 4.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/4.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Internet_users_per_100_and_GDP_per_capita.jpg

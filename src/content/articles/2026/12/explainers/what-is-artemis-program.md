@@ -22,7 +22,7 @@ sources:
 image:
   src: /images/topics/artemis-program.webp
   alt: "Illustration of the Lunar Gateway station with an Orion spacecraft approaching"
-  credit: "Photo: NASA via Wikimedia Commons"
+  credit: "Image: NASA via Wikimedia Commons"
   license: "Public domain"
   sourceUrl: https://commons.wikimedia.org/wiki/File:Lunar_Orbital_Platform-Gateway_with_approaching_Orion_spacecraft.jpg
 status: published

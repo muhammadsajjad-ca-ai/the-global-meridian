@@ -24,7 +24,7 @@ sources:
 image:
   src: /images/topics/amazon.webp
   alt: "Amazon Tower I in Seattle after topping out in June 2015"
-  credit: "Photo: SounderBruce via Wikimedia Commons"
+  credit: "Image: SounderBruce via Wikimedia Commons"
   license: "CC BY-SA 2.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/2.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:Amazon_Tower_I_topped_out,_June_2015.jpg

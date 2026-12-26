@@ -32,12 +32,12 @@ sources:
     url: https://www.trtworld.com/article/98763bd08164
     accessedAt: 2026-12-25
 image:
-  src: /images/people/imran-khan/world-cup-1992.webp
-  alt: Imran Khan holding the 1992 Cricket World Cup trophy for Pakistan
-  credit: "Photo: M.T. Chaudhry via Wikimedia Commons"
-  license: CC BY 3.0
-  licenseUrl: https://creativecommons.org/licenses/by/3.0
-  sourceUrl: https://commons.wikimedia.org/wiki/File:Imran_Khan_at_the_1992_Cricket_World_Cup_Ceremony.jpg
+  src: /images/people/imran-khan/chatham-house-2010.webp
+  alt: Imran Khan speaking at a Chatham House podium in January 2010
+  credit: "Photo: Chatham House via Wikimedia Commons"
+  license: CC BY 2.0
+  licenseUrl: https://creativecommons.org/licenses/by/2.0
+  sourceUrl: https://commons.wikimedia.org/wiki/File:Imran_Khan_(4276439704).jpg
 status: published
 sensitivity:
   - political

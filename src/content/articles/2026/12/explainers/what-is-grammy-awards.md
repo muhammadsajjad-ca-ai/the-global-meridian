@@ -23,7 +23,7 @@ sources:
 image:
   src: /images/topics/grammy-awards.webp
   alt: "A Technical Grammy award trophy from 2003"
-  credit: "Photo: \"Member of a zZounds, but they are not sure about who took it\" (Mason Souza - Copy Editor from there) via Wikimedia Commons"
+  credit: "Image: zZounds via Wikimedia Commons"
   license: "CC BY-SA 3.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/3.0
   sourceUrl: https://commons.wikimedia.org/wiki/File:2003_Technical_Grammy_award.jpg
